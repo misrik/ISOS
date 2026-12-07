@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="760" viewBox="0 0 1260 760" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><rect x="300" y="20" width="660" height="720" rx="16" fill="#fbfcfe" stroke="#334155" stroke-width="2.2"/>
+<text x="630.0" y="52.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#111" style="">Хмарна система обліку носіння протеза</text>
+<ellipse cx="470" cy="115" rx="140" ry="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="470.0" y="120.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Зареєструвати пацієнта</text>
+<ellipse cx="470" cy="200" rx="150" ry="36" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="470.0" y="196.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Призначити режим носіння</text>
+<text x="470.0" y="214.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">(ліміт, перерва, денна ціль)</text>
+<ellipse cx="790" cy="115" rx="140" ry="30" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="790.0" y="120.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Почати сесію носіння</text>
+<ellipse cx="790" cy="200" rx="140" ry="30" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="790.0" y="205.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Завершити сесію носіння</text>
+<ellipse cx="790" cy="295" rx="150" ry="36" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="790.0" y="291.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Отримати нагадування</text>
+<text x="790.0" y="309.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">про перерву</text>
+<ellipse cx="790" cy="385" rx="140" ry="30" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="790.0" y="390.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Підтвердити нагадування</text>
+<ellipse cx="790" cy="480" rx="150" ry="36" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="790.0" y="476.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Повідомити про дискомфорт</text>
+<text x="790.0" y="494.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">(оцінка 1-10, локалізація)</text>
+<ellipse cx="470" cy="420" rx="150" ry="36" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="470.0" y="416.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Отримати сповіщення про</text>
+<text x="470.0" y="434.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">високий дискомфорт</text>
+<ellipse cx="470" cy="520" rx="150" ry="36" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="470.0" y="516.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Переглянути денний звіт</text>
+<text x="470.0" y="534.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">та історію дискомфорту</text>
+<ellipse cx="630" cy="650" rx="150" ry="36" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="630.0" y="646.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Виконати дію через ШІ-агента</text>
+<text x="630.0" y="664.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#111" style="">(MCP-інструменти)</text>
+<g stroke="#111" stroke-width="2.2" fill="none"><circle cx="150" cy="220" r="9"/><line x1="150" y1="229" x2="150" y2="252"/><line x1="135" y1="237" x2="165" y2="237"/><line x1="150" y1="252" x2="138" y2="270"/><line x1="150" y1="252" x2="162" y2="270"/></g>
+<text x="150.0" y="290.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" style="">Клініцист</text>
+<text x="150.0" y="308.8" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" style="">(протезист)</text>
+<g stroke="#111" stroke-width="2.2" fill="none"><circle cx="1110" cy="220" r="9"/><line x1="1110" y1="229" x2="1110" y2="252"/><line x1="1095" y1="237" x2="1125" y2="237"/><line x1="1110" y1="252" x2="1098" y2="270"/><line x1="1110" y1="252" x2="1122" y2="270"/></g>
+<text x="1110.0" y="290.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" style="">Пацієнт</text>
+<g stroke="#111" stroke-width="2.2" fill="none"><circle cx="1110" cy="570" r="9"/><line x1="1110" y1="579" x2="1110" y2="602"/><line x1="1095" y1="587" x2="1125" y2="587"/><line x1="1110" y1="602" x2="1098" y2="620"/><line x1="1110" y1="602" x2="1122" y2="620"/></g>
+<text x="1110.0" y="640.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" style="">Планувальник</text>
+<text x="1110.0" y="658.8" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" style="">(час)</text>
+<g stroke="#111" stroke-width="2.2" fill="none"><circle cx="150" cy="600" r="9"/><line x1="150" y1="609" x2="150" y2="632"/><line x1="135" y1="617" x2="165" y2="617"/><line x1="150" y1="632" x2="138" y2="650"/><line x1="150" y1="632" x2="162" y2="650"/></g>
+<text x="150.0" y="670.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" style="">ШІ-агент</text>
+<path d="M175.0 245.0 L320.0 115.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M175.0 245.0 L320.0 200.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M175.0 245.0 L320.0 420.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M175.0 245.0 L320.0 520.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M1085.0 245.0 L940.0 115.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M1085.0 245.0 L940.0 200.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M1085.0 245.0 L940.0 295.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M1085.0 245.0 L940.0 385.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M1085.0 245.0 L940.0 480.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M1085.0 245.0 L620.0 520.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M1085.0 590.0 L940.0 305.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M175.0 620.0 L480.0 650.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<defs><marker id="a96106896" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#7e22ce" stroke-width="2"/></marker></defs>
+<path d="M790.0 145.0 L790.0 162.0" fill="none" stroke="#7e22ce" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a96106896)"/>
+<rect x="795.0" y="152.0" width="179.3" height="16.5" fill="#fff" opacity="0.85"/>
+<text x="798.0" y="163.5" font-size="12.5" text-anchor="start" font-weight="normal" fill="#7e22ce" style="">«include» перевірка режиму</text>
+<defs><marker id="a96106896" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#7e22ce" stroke-width="2"/></marker></defs>
+<path d="M790.0 260.0 L790.0 235.0" fill="none" stroke="#7e22ce" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a96106896)"/>
+<text x="800.0" y="252.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#7e22ce" style="">«extend»</text>
+<defs><marker id="a96106896" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#7e22ce" stroke-width="2"/></marker></defs>
+<path d="M640.0 480.0 L620.0 438.0" fill="none" stroke="#7e22ce" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a96106896)"/>
+<rect x="561.7" y="443.5" width="136.6" height="16.5" fill="#fff" opacity="0.85"/>
+<text x="630.0" y="455.0" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#7e22ce" style="">«extend» оцінка ≥ 7</text>
+<path d="M470.0 236.0 L470.0 382.0" fill="none" stroke="#fff" stroke-width="0.1" stroke-dasharray="7 5"/></svg>

@@ -1,0 +1,45 @@
+# ЛР6: правила алертів для критичних подій
+groups:
+  - name: prosthesis-critical
+    rules:
+      - alert: InstanceDown
+        expr: up{job!~"prometheus|rabbitmq"} == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "Інстанс {{ $labels.job }} ({{ $labels.container }}) недоступний"
+          description: "Prometheus не може зібрати метрики з {{ $labels.instance }} понад 10 с (node down)."
+
+      - alert: HighLatencyP99
+        expr: |
+          histogram_quantile(0.99, sum by (le, job, instance, container)
+            (rate(http_server_request_duration_seconds_bucket{route!="unmatched"}[30s]))) > 0.5
+        for: 20s
+        labels: { severity: warning }
+        annotations:
+          summary: "p99 latency {{ $labels.job }} ({{ $labels.container }}) = {{ $value | humanizeDuration }}"
+          description: "99-й перцентиль часу відповіді перевищує поріг 500 мс."
+
+      - alert: HighErrorRate
+        expr: |
+          sum by (job) (rate(http_server_requests_total{status=~"5.."}[1m]))
+            / sum by (job) (rate(http_server_requests_total[1m])) > 0.05
+        for: 30s
+        labels: { severity: warning }
+        annotations:
+          summary: "Частка помилок 5xx у {{ $labels.job }} = {{ $value | humanizePercentage }}"
+
+      - alert: ReplicationLag
+        expr: max by (job, container) (outbox_oldest_pending_seconds) > 10
+        for: 10s
+        labels: { severity: warning }
+        annotations:
+          summary: "Outbox {{ $labels.job }} відстає на {{ $value | humanize }} с"
+          description: "Події не доставляються в брокер понад 10 с (replication lag між сервісами)."
+
+      - alert: ConsumerLag
+        expr: sum by (queue) (rabbitmq_detailed_queue_messages_ready) > 50
+        for: 20s
+        labels: { severity: warning }
+        annotations:
+          summary: "Черга {{ $labels.queue }}: {{ $value }} необроблених повідомлень"

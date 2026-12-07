@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="936.25" viewBox="0 0 1500 936.25" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><rect x="39.0" y="370.25" width="1422.0" height="84.0" fill="none" stroke="#64748b" stroke-width="1.5"/>
+<path d="M39.0 370.25 h39.45 v14 l-8 10 h-31.450000000000003 z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="46.0" y="387.2" font-size="13" text-anchor="start" font-weight="bold" fill="#334155" style="">opt</text>
+<text x="88.5" y="388.2" font-size="13.5" text-anchor="start" font-weight="normal" fill="#334155" style="">[score ≥ HIGH_THRESHOLD (7)]</text>
+<g stroke="#111" stroke-width="2" fill="none"><circle cx="120.0" cy="28" r="7"/><line x1="120.0" y1="35" x2="120.0" y2="52"/><line x1="108.0" y1="41" x2="132.0" y2="41"/><line x1="120.0" y1="52" x2="110.0" y2="65"/><line x1="120.0" y1="52" x2="130.0" y2="65"/></g>
+<text x="120.0" y="80.0" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Пацієнт</text>
+<g stroke="#111" stroke-width="2" fill="none"><circle cx="120.0" cy="874.25" r="7"/><line x1="120.0" y1="881.25" x2="120.0" y2="898.25"/><line x1="108.0" y1="887.25" x2="132.0" y2="887.25"/><line x1="120.0" y1="898.25" x2="110.0" y2="911.25"/><line x1="120.0" y1="898.25" x2="130.0" y2="911.25"/></g>
+<text x="120.0" y="926.2" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Пацієнт</text>
+<line x1="120.0" y1="86" x2="120.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<rect x="242.69" y="20" width="114.61999999999999" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+<text x="300.0" y="54.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">API Gateway</text>
+<rect x="242.69" y="866.25" width="114.61999999999999" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+<text x="300.0" y="900.2" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">API Gateway</text>
+<line x1="300.0" y1="86" x2="300.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<rect x="430.04" y="20" width="99.91999999999999" height="58" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.2"/>
+<text x="480.0" y="54.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">discomfort</text>
+<rect x="430.04" y="866.25" width="99.91999999999999" height="58" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.2"/>
+<text x="480.0" y="900.2" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">discomfort</text>
+<line x1="480.0" y1="86" x2="480.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<rect x="598.49" y="20" width="123.01999999999998" height="58" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.2"/>
+<text x="660.0" y="54.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">wear-tracking</text>
+<rect x="598.49" y="866.25" width="123.01999999999998" height="58" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.2"/>
+<text x="660.0" y="900.2" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">wear-tracking</text>
+<line x1="660.0" y1="86" x2="660.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<rect x="796.27" y="20" width="87.46000000000001" height="58" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="2.2"/>
+<text x="840.0" y="54.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">RabbitMQ</text>
+<rect x="796.27" y="866.25" width="87.46000000000001" height="58" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="2.2"/>
+<text x="840.0" y="900.2" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">RabbitMQ</text>
+<line x1="840.0" y1="86" x2="840.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<rect x="977.74" y="20" width="84.52" height="58" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.2"/>
+<text x="1020.0" y="54.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">reminder</text>
+<rect x="977.74" y="866.25" width="84.52" height="58" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.2"/>
+<text x="1020.0" y="900.2" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">reminder</text>
+<line x1="1020.0" y1="86" x2="1020.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<rect x="1145.42" y="20" width="109.16" height="58" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.2"/>
+<text x="1200.0" y="54.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">notification</text>
+<rect x="1145.42" y="866.25" width="109.16" height="58" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.2"/>
+<text x="1200.0" y="900.2" font-size="14" text-anchor="middle" font-weight="bold" fill="#111" style="">notification</text>
+<line x1="1200.0" y1="86" x2="1200.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<g stroke="#111" stroke-width="2" fill="none"><circle cx="1380.0" cy="28" r="7"/><line x1="1380.0" y1="35" x2="1380.0" y2="52"/><line x1="1368.0" y1="41" x2="1392.0" y2="41"/><line x1="1380.0" y1="52" x2="1370.0" y2="65"/><line x1="1380.0" y1="52" x2="1390.0" y2="65"/></g>
+<text x="1380.0" y="80.0" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Клініцист</text>
+<g stroke="#111" stroke-width="2" fill="none"><circle cx="1380.0" cy="874.25" r="7"/><line x1="1380.0" y1="881.25" x2="1380.0" y2="898.25"/><line x1="1368.0" y1="887.25" x2="1392.0" y2="887.25"/><line x1="1380.0" y1="898.25" x2="1370.0" y2="911.25"/><line x1="1380.0" y1="898.25" x2="1390.0" y2="911.25"/></g>
+<text x="1380.0" y="926.2" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#111" style="">Клініцист</text>
+<line x1="1380.0" y1="86" x2="1380.0" y2="864.25" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+<defs><marker id="a72132374" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10 z" fill="#1e293b"/></marker></defs>
+<path d="M120.0 136.1 L298.0 136.1" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a72132374)"/>
+<text x="210.0" y="111.0" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">POST /api/discomfort</text>
+<text x="210.0" y="129.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">{score: 8, location: &quot;кукса&quot;}</text>
+<defs><marker id="a72132374" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10 z" fill="#1e293b"/></marker></defs>
+<path d="M300.0 176.1 L478.0 176.1" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a72132374)"/>
+<text x="390.0" y="169.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">POST /discomfort</text>
+<defs><marker id="a72132374" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10 z" fill="#1e293b"/></marker></defs>
+<path d="M480.0 216.1 L658.0 216.1" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a72132374)"/>
+<text x="570.0" y="209.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">GET /wear-sessions/active?patientId</text>
+<defs><marker id="a95024763" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#475569" stroke-width="2"/></marker></defs>
+<path d="M660.0 256.1 L482.0 256.1" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a95024763)"/>
+<text x="570.0" y="249.1" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#475569" style="">200 {id} | 404</text>
+<defs><marker id="a72132374" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10 z" fill="#1e293b"/></marker></defs>
+<path d="M480.0 314.2 L526.0 314.2 L526.0 336.2 L483.0 336.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a72132374)"/>
+<text x="534.0" y="300.1" font-size="14.5" text-anchor="start" font-weight="normal" fill="#111" style="">severity = severe; TX: запис +</text>
+<text x="534.0" y="318.2" font-size="14.5" text-anchor="start" font-weight="normal" fill="#111" style="">outbox discomfort.reported</text>
+<defs><marker id="a72132374" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10 z" fill="#1e293b"/></marker></defs>
+<path d="M480.0 414.2 L526.0 414.2 L526.0 436.2 L483.0 436.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a72132374)"/>
+<text x="534.0" y="418.2" font-size="14.5" text-anchor="start" font-weight="normal" fill="#111" style="">outbox discomfort.high_detected</text>
+<defs><marker id="a95024763" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#475569" stroke-width="2"/></marker></defs>
+<path d="M480.0 478.2 L302.0 478.2" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a95024763)"/>
+<text x="390.0" y="471.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#475569" style="">201 {id, severity}</text>
+<defs><marker id="a95024763" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#475569" stroke-width="2"/></marker></defs>
+<path d="M300.0 518.2 L122.0 518.2" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a95024763)"/>
+<text x="210.0" y="511.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#475569" style="">201</text>
+<defs><marker id="a20064672" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#1e293b" stroke-width="2"/></marker></defs>
+<path d="M480.0 558.2 L838.0 558.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a20064672)"/>
+<text x="660.0" y="551.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">discomfort.reported / high_detected</text>
+<defs><marker id="a20064672" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#1e293b" stroke-width="2"/></marker></defs>
+<path d="M840.0 598.2 L1018.0 598.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a20064672)"/>
+<text x="930.0" y="591.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">high_detected</text>
+<defs><marker id="a72132374" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10 z" fill="#1e293b"/></marker></defs>
+<path d="M1020.0 638.2 L1066.0 638.2 L1066.0 660.2 L1023.0 660.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a72132374)"/>
+<text x="1074.0" y="642.2" font-size="14.5" text-anchor="start" font-weight="normal" fill="#111" style="">Reminder DiscomfortBreak (Sent)</text>
+<defs><marker id="a20064672" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#1e293b" stroke-width="2"/></marker></defs>
+<path d="M1020.0 692.2 L842.0 692.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a20064672)"/>
+<text x="930.0" y="685.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">reminder.break.recommended</text>
+<defs><marker id="a20064672" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#1e293b" stroke-width="2"/></marker></defs>
+<path d="M840.0 732.2 L1198.0 732.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a20064672)"/>
+<text x="1020.0" y="725.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">break.recommended, high_detected</text>
+<defs><marker id="a20064672" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#1e293b" stroke-width="2"/></marker></defs>
+<path d="M1200.0 772.2 L122.0 772.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a20064672)"/>
+<text x="660.0" y="765.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">push: «Зніміть протез, дискомфорт 8/10»</text>
+<defs><marker id="a20064672" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#1e293b" stroke-width="2"/></marker></defs>
+<path d="M1200.0 812.2 L1378.0 812.2" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#a20064672)"/>
+<text x="1290.0" y="805.2" font-size="14.5" text-anchor="middle" font-weight="normal" fill="#1e293b" style="">e-mail clinician-of:{id}</text></svg>

@@ -1,0 +1,575 @@
+[
+  {
+    "id": "incidentResponse01",
+    "name": "AIOps: incident response",
+    "active": true,
+    "nodes": [
+      {
+        "id": "n1",
+        "name": "Alertmanager webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          0,
+          300
+        ],
+        "webhookId": "7f1d2c40-5a6b-4c3d-9e8f-alertmanager1",
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "alertmanager",
+          "responseMode": "onReceived",
+          "options": {}
+        }
+      },
+      {
+        "id": "n2",
+        "name": "Normalize alerts",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          220,
+          300
+        ],
+        "parameters": {
+          "jsCode": "const body = $input.first().json.body || {};\nreturn (body.alerts || []).map(a => ({ json: {\n  fingerprint: a.fingerprint,\n  status: a.status,\n  alertname: a.labels.alertname,\n  severity: a.labels.severity || 'warning',\n  service: a.labels.job || a.labels.queue || '',\n  container: a.labels.container || '',\n  instance: a.labels.instance || '',\n  title: (a.annotations && a.annotations.summary) || a.labels.alertname,\n  description: (a.annotations && a.annotations.description) || '',\n  startsAt: a.startsAt,\n}}));"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "Firing?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          440,
+          300
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "n3-c",
+                "leftValue": "={{ $json.status }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "rightValue": "firing"
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "n12",
+        "name": "Known alert?",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          560,
+          180
+        ],
+        "parameters": {
+          "method": "GET",
+          "url": "http://incident-tracker:8000/tickets/known",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "fingerprint",
+                "value": "={{ $json.fingerprint }}"
+              },
+              {
+                "name": "startsAt",
+                "value": "={{ $json.startsAt }}"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "=Bearer {{ $env.INCIDENT_API_TOKEN }}"
+              }
+            ]
+          },
+          "options": {
+            "timeout": 10000
+          }
+        }
+      },
+      {
+        "id": "n13",
+        "name": "New alert?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          680,
+          180
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "n13-c",
+                "leftValue": "={{ String($json.known) }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "rightValue": "false"
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "n15",
+        "name": "First of burst?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          1120,
+          500
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "n15-c",
+                "leftValue": "={{ $json.correlated_with || '' }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "empty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "n4",
+        "name": "AI triage (Ollama LLM)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1340,
+          500
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://ollama:11434/api/chat",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ model: 'qwen2.5-3b-t2', stream: false, options: { temperature: 0, num_predict: 80 }, messages: [ { role: 'system', content: 'You are an SRE assistant for a microservice system. Answer in English, in 2 short sentences: the likely cause and the first diagnostic step.' }, { role: 'user', content: 'Alert ' + $('Normalize alerts').item.json.alertname + ' (' + $('Normalize alerts').item.json.severity + '): ' + $('Normalize alerts').item.json.title + '. ' + $('Normalize alerts').item.json.description + ' Service: ' + $('Normalize alerts').item.json.service + ', container: ' + $('Normalize alerts').item.json.container } ] }) }}",
+          "options": {
+            "timeout": 600000
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "id": "n5",
+        "name": "Create ticket",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          900,
+          180
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://incident-tracker:8000/tickets",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ fingerprint: $('Normalize alerts').item.json.fingerprint, status: 'firing', title: $('Normalize alerts').item.json.title, severity: $('Normalize alerts').item.json.severity, service: $('Normalize alerts').item.json.service, container: $('Normalize alerts').item.json.container, alertname: $('Normalize alerts').item.json.alertname, description: $('Normalize alerts').item.json.description, startsAt: $('Normalize alerts').item.json.startsAt }) }}",
+          "options": {
+            "timeout": 10000
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "=Bearer {{ $env.INCIDENT_API_TOKEN }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n6",
+        "name": "HighLatencyP99?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          1340,
+          100
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "n6-c",
+                "leftValue": "={{ $('Normalize alerts').item.json.alertname }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "rightValue": "HighLatencyP99"
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "n7",
+        "name": "Auto-rollback (chaos reset)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1560,
+          40
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "=http://{{ $('Normalize alerts').item.json.instance }}/chaos",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ delay_ms: 0, error_rate: 0 }) }}",
+          "options": {
+            "timeout": 10000
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "X-Chaos-Token",
+                "value": "={{ $env.CHAOS_TOKEN }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n8",
+        "name": "Update ticket (remediation)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1780,
+          40
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://incident-tracker:8000/tickets",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ fingerprint: $('Normalize alerts').item.json.fingerprint, status: 'firing', title: $('Normalize alerts').item.json.title, startsAt: $('Normalize alerts').item.json.startsAt, remediation: 'Auto rollback: degradation disabled on instance ' + $('Normalize alerts').item.json.container + ' (delay_ms=' + $json.delay_ms + ')' }) }}",
+          "options": {
+            "timeout": 10000
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "=Bearer {{ $env.INCIDENT_API_TOKEN }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n9",
+        "name": "Slack configured?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          1340,
+          300
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "n9-c",
+                "leftValue": "={{ $env.SLACK_WEBHOOK_URL || '' }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        }
+      },
+      {
+        "id": "n10",
+        "name": "Notify Slack",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1560,
+          300
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ text: ':rotating_light: ' + $json.key + ' [' + $json.severity + '] ' + $json.title + ' – ' + ($json.triage || '') }) }}",
+          "options": {
+            "timeout": 10000
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "id": "n14",
+        "name": "Update ticket (triage)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1560,
+          500
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://incident-tracker:8000/tickets",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ fingerprint: $('Normalize alerts').item.json.fingerprint, status: 'firing', title: $('Normalize alerts').item.json.title, startsAt: $('Normalize alerts').item.json.startsAt, triage: ($json.message && $json.message.content) || 'AI triage unavailable (the LLM did not reply)' }) }}",
+          "options": {
+            "timeout": 10000
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "=Bearer {{ $env.INCIDENT_API_TOKEN }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n11",
+        "name": "Close ticket",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          680,
+          440
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://incident-tracker:8000/tickets",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ fingerprint: $json.fingerprint, status: 'resolved', title: $json.title, severity: $json.severity, startsAt: $json.startsAt }) }}",
+          "options": {
+            "timeout": 10000
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "=Bearer {{ $env.INCIDENT_API_TOKEN }}"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Alertmanager webhook": {
+        "main": [
+          [
+            {
+              "node": "Normalize alerts",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Normalize alerts": {
+        "main": [
+          [
+            {
+              "node": "Firing?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Firing?": {
+        "main": [
+          [
+            {
+              "node": "Known alert?",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Close ticket",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Known alert?": {
+        "main": [
+          [
+            {
+              "node": "New alert?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "New alert?": {
+        "main": [
+          [
+            {
+              "node": "Create ticket",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          []
+        ]
+      },
+      "Create ticket": {
+        "main": [
+          [
+            {
+              "node": "HighLatencyP99?",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Slack configured?",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "First of burst?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "First of burst?": {
+        "main": [
+          [
+            {
+              "node": "AI triage (Ollama LLM)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          []
+        ]
+      },
+      "AI triage (Ollama LLM)": {
+        "main": [
+          [
+            {
+              "node": "Update ticket (triage)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HighLatencyP99?": {
+        "main": [
+          [
+            {
+              "node": "Auto-rollback (chaos reset)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          []
+        ]
+      },
+      "Auto-rollback (chaos reset)": {
+        "main": [
+          [
+            {
+              "node": "Update ticket (remediation)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Slack configured?": {
+        "main": [
+          [
+            {
+              "node": "Notify Slack",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          []
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "saveManualExecutions": true
+    },
+    "pinData": {},
+    "tags": []
+  }
+]

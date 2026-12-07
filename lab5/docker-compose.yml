@@ -1,0 +1,154 @@
+name: prosthesis
+
+x-service: &service
+  restart: unless-stopped
+  networks: [backend]
+  depends_on:
+    consul:   { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+    postgres: { condition: service_healthy }
+
+x-env: &env
+  CONSUL_URL: http://consul:8500
+  RABBIT_URL: amqp://${RABBITMQ_DEFAULT_USER}:${RABBITMQ_DEFAULT_PASS}@rabbitmq:5672/
+  DEMO_SECONDS_PER_MINUTE: ${DEMO_SECONDS_PER_MINUTE}
+  TZ: Europe/Kyiv
+  AUTH_MODE: jwt
+  OIDC_ISSUER: http://localhost:8180/realms/prosthesis
+  OIDC_JWKS_URL: http://keycloak:8080/realms/prosthesis/protocol/openid-connect/certs
+  OIDC_AUDIENCE: prosthesis-api
+
+services:
+  consul:                       # service discovery + health checks
+    image: hashicorp/consul:1.20
+    command: agent -dev -client=0.0.0.0 -ui -log-level=warn
+    ports: ["8500:8500"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "consul", "members"]
+      interval: 5s
+      retries: 20
+
+  rabbitmq:                     # message broker
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+sbwt none +sbwtdcpu none +sbwtdio none"
+    ports: ["15672:15672"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 30
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./infra/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+      TZ: Europe/Kyiv
+    volumes: ["./infra/keycloak/realms:/opt/keycloak/data/import:ro"]
+    ports: ["8180:8080"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      retries: 60
+
+  # ------------------------------------------------------------ edge / API gateway
+  gateway:
+    <<: *service
+    build: { context: ., args: { SERVICE: gateway } }
+    environment:
+      <<: *env
+      SERVICE_NAME: edge-gateway
+      UPSTREAM_TIMEOUT: "8"
+      CORS_ORIGINS: https://cad.kpi.ua
+      APP_URL: http://localhost:8080
+      KEYCLOAK_PUBLIC_URL: http://localhost:8180
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      DEV_SHOW_TOKEN: "true"
+      RATE_LIMIT_REQUESTS: "30"
+      RATE_LIMIT_WINDOW_S: "10"
+    ports: ["8080:8000"]
+    depends_on:
+      consul: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+
+  patient-profile-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: patient-profile } }
+    environment:
+      <<: *env
+      SERVICE_NAME: patient-profile-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/profile_db
+
+  wear-tracking-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: wear-tracking } }
+    environment:
+      <<: *env
+      SERVICE_NAME: wear-tracking-service
+      SAGA_TIMEOUT_SECONDS: "8"
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/wear_db
+      CHAIN_NEXT: patient-profile-service
+
+  discomfort-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: discomfort } }
+    environment:
+      <<: *env
+      SERVICE_NAME: discomfort-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/discomfort_db
+      CHAIN_NEXT: wear-tracking-service
+
+  reminder-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: reminder } }
+    environment:
+      <<: *env
+      SERVICE_NAME: reminder-service
+      REMINDER_FAIL_ALL: "false"
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/reminder_db
+
+  notification-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: notification } }
+    environment:
+      <<: *env
+      SERVICE_NAME: notification-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/notification_db
+
+  reporting-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: reporting } }
+    environment:
+      <<: *env
+      SERVICE_NAME: reporting-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/reporting_db
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pgdata:

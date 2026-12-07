@@ -1,0 +1,546 @@
+time="2026-12-01T05:02:31+02:00" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image prosthesis-discomfort-service Building 
+ Image prosthesis-gateway Building 
+ Image prosthesis-reminder-service Building 
+ Image prosthesis-reporting-service Building 
+ Image prosthesis-notification-service Building 
+ Image prosthesis-patient-profile-service Building 
+ Image prosthesis-incident-tracker Building 
+ Image prosthesis-wear-tracking-service Building 
+ Image prosthesis-incident-tracker Building 
+ Image prosthesis-patient-profile-service Building 
+ Image prosthesis-gateway Building 
+ Image prosthesis-discomfort-service Building 
+ Image prosthesis-notification-service Building 
+ Image prosthesis-reporting-service Building 
+ Image prosthesis-wear-tracking-service Building 
+ Image prosthesis-reminder-service Building 
+Sending build context to Docker daemon  73.51kB
+Sending build context to Docker daemon  73.51kB
+Sending build context to Docker daemon  73.51kB
+Sending build context to Docker daemon  73.51kB
+Sending build context to Docker daemon  73.51kB
+Sending build context to Docker daemon  73.51kB
+Sending build context to Docker daemon  73.51kB
+Sending build context to Docker daemon  73.51kB
+Step 1/13 : FROM python:3.12-slim
+Step 1/13 : FROM python:3.12-slim
+Step 1/13 : FROM python:3.12-slimStep 1/13 : FROM python:3.12-slim
+Step 1/13 : FROM python:3.12-slim
+
+Step 1/13 : FROM python:3.12-slim
+Step 1/13 : FROM python:3.12-slim
+Step 1/13 : FROM python:3.12-slim
+ ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1 ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+
+ ---> 191083cdf6c7
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> be76c37af279
+Step 3/13 : WORKDIR /app
+ ---> Using cache
+ ---> cbd5f422003f
+Step 4/13 : COPY requirements.txt .
+ ---> Using cache
+ ---> cbd5f422003f
+Step 4/13 : COPY requirements.txt .
+ ---> Using cache
+ ---> cbd5f422003f
+Step 4/13 : COPY requirements.txt . ---> Using cache
+ ---> cbd5f422003f
+
+Step 4/13 : COPY requirements.txt .
+ ---> Using cache
+ ---> cbd5f422003f
+Step 4/13 : COPY requirements.txt .
+ ---> Using cache
+ ---> cbd5f422003f
+Step 4/13 : COPY requirements.txt .
+ ---> Using cache
+ ---> cbd5f422003f
+Step 4/13 : COPY requirements.txt .
+ ---> Using cache
+ ---> cbd5f422003f
+Step 4/13 : COPY requirements.txt .
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 991bf845a84a
+Step 5/13 : RUN pip install --no-cache-dir -r requirements.txt  && useradd --system --uid 10001 app
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 69099bca66db
+Step 6/13 : COPY common/ ./common/
+ ---> Using cache
+ ---> 6e9be13321b7
+Step 7/13 : ARG SERVICE
+ ---> Using cache
+ ---> 6e9be13321b7
+Step 7/13 : ARG SERVICE
+ ---> Using cache
+ ---> Using cache
+ ---> 6e9be13321b7
+ ---> 6e9be13321b7
+Step 7/13 : ARG SERVICE
+Step 7/13 : ARG SERVICE
+ ---> Using cache
+ ---> 6e9be13321b7
+Step 7/13 : ARG SERVICE
+ ---> Using cache
+ ---> 6e9be13321b7
+Step 7/13 : ARG SERVICE
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> 6e9be13321b7
+Step 7/13 : ARG SERVICE
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> 6e9be13321b7
+Step 7/13 : ARG SERVICE
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> 86a2c3122296
+Step 8/13 : COPY services/${SERVICE}/ ./service/
+ ---> Using cache
+ ---> e6ab80afa6a1
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 7e4c835b02b7
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 8ebbbafb99e8
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 2823109e195d
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 4bb9846cb2a6
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 47b62bda6bdc
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> 6064fe5b9ec9
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 730ab15a7638
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 5bb1924b31f4
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> 00cfcdf9e6e8
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> 0a18d039b047
+Step 9/13 : USER app
+ ---> Using cache
+ ---> 05cb0485e1e0
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> 1d5354537032
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> 4e4a3895a2ec
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> ef2a24c626d6
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> 97aeeb4eb0cd
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> 71561a295ffc
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> 9e5fc17c1434
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> d1477d5bf854
+Step 10/13 : EXPOSE 8000
+ ---> Using cache
+ ---> fa5252ab5396
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> 2d57ddb567db
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> 5c8b3eb51872
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> 45f8ac6613df
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> 9bfba346c1db
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> 113df39077ba
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> a8892284e877
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> 58a3b63d1bdf
+Step 11/13 : HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3   CMD python -c "import urllib.request as u;                  u.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+ ---> Using cache
+ ---> 033f437bcba4
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> 1867cdb1a277
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> f9095dcf7d34
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> c03c0dcc4b24
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> a391341e7150
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> c0c8f0ecdc17
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> 0bc277d5eeb1
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> 24e083787ba7
+Step 12/13 : CMD ["uvicorn", "service.app:app", "--host", "0.0.0.0", "--port", "8000",      "--no-access-log"]
+ ---> Using cache
+ ---> d2a6d9ce3aec
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> d6f740ec864d
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> 3e9326e1f48d
+ ---> Using cache
+ ---> 1e4a0c1fa924
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+Successfully built 3e9326e1f48d
+ ---> Using cache
+ ---> 45d9fef94b90
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> f687c237aed6
+ ---> Using cache
+ ---> 304927b719cf
+Successfully built 304927b719cf
+Successfully built f687c237aed6
+ ---> Using cache
+ ---> f25ccec96ef4
+Step 13/13 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> 634fcc5d5408
+Successfully built 634fcc5d5408
+Successfully tagged prosthesis-reporting-service:latest
+ Image prosthesis-reporting-service Built 
+ Image prosthesis-reporting-service Built 
+ ---> Using cache
+ ---> 8407ad077e7e
+Successfully tagged prosthesis-discomfort-service:latest
+ Image prosthesis-discomfort-service Built 
+ Image prosthesis-discomfort-service Built 
+ ---> Using cache
+ ---> 1f592a663047
+ ---> Using cache
+ ---> e11efad54ab1
+Successfully tagged prosthesis-patient-profile-service:latest
+ Image prosthesis-patient-profile-service Built 
+ Image prosthesis-patient-profile-service Built 
+Successfully built e11efad54ab1
+Successfully built 1f592a663047
+Successfully built 8407ad077e7e
+Successfully tagged prosthesis-reminder-service:latest
+ Image prosthesis-reminder-service Built 
+ Image prosthesis-reminder-service Built 
+ ---> Using cache
+ ---> 666c197760bd
+Successfully built 666c197760bd
+Successfully tagged prosthesis-notification-service:latest
+ Image prosthesis-notification-service Built 
+ Image prosthesis-notification-service Built 
+Successfully tagged prosthesis-gateway:latest
+ Image prosthesis-gateway Built 
+ Image prosthesis-gateway Built 
+Successfully tagged prosthesis-incident-tracker:latest
+ Image prosthesis-incident-tracker Built 
+ Image prosthesis-incident-tracker Built 
+Successfully tagged prosthesis-wear-tracking-service:latest
+ Image prosthesis-wear-tracking-service Built 
+ Image prosthesis-wear-tracking-service Built 
+ Network prosthesis_backend Creating 
+ Volume prosthesis_n8n Creating 
+ Volume prosthesis_pgdata Creating 
+ Volume prosthesis_n8n Created 
+ Volume prosthesis_pgdata Created 
+ Network prosthesis_backend Created 
+ Container prosthesis-consul-1 Creating 
+ Container prosthesis-alertmanager-1 Creating 
+ Container prosthesis-keycloak-1 Creating 
+ Container prosthesis-postgres-1 Creating 
+ Container prosthesis-n8n-1 Creating 
+ Container prosthesis-loki-1 Creating 
+ Container prosthesis-promtail-1 Creating 
+ Container prosthesis-ollama-1 Creating 
+ Container prosthesis-jaeger-1 Creating 
+ Container prosthesis-grafana-1 Creating 
+ Container prosthesis-rabbitmq-1 Creating 
+ Container prosthesis-prometheus-1 Creating 
+ Container prosthesis-keycloak-1 Created 
+ Container prosthesis-promtail-1 Created 
+ Container prosthesis-grafana-1 Created 
+ Container prosthesis-consul-1 Created 
+ Container prosthesis-gateway-1 Creating 
+ Container prosthesis-alertmanager-1 Created 
+ Container prosthesis-prometheus-1 Created 
+ Container prosthesis-loki-1 Created 
+ Container prosthesis-n8n-1 Created 
+ Container prosthesis-ollama-1 Created 
+ Container prosthesis-jaeger-1 Created 
+ Container prosthesis-postgres-1 Created 
+ Container prosthesis-rabbitmq-1 Created 
+ Container prosthesis-patient-profile-service-1 Creating 
+ Container prosthesis-reporting-service-1 Creating 
+ Container prosthesis-incident-tracker-1 Creating 
+ Container prosthesis-reminder-service-1 Creating 
+ Container prosthesis-discomfort-service-1 Creating 
+ Container prosthesis-patient-profile-service-2 Creating 
+ Container prosthesis-wear-tracking-service-3 Creating 
+ Container prosthesis-wear-tracking-service-1 Creating 
+ Container prosthesis-wear-tracking-service-2 Creating 
+ Container prosthesis-notification-service-1 Creating 
+ Container prosthesis-gateway-1 Created 
+ Container prosthesis-reminder-service-1 Created 
+ Container prosthesis-patient-profile-service-1 Created 
+ Container prosthesis-notification-service-1 Created 
+ Container prosthesis-wear-tracking-service-3 Created 
+ Container prosthesis-patient-profile-service-2 Created 
+ Container prosthesis-reporting-service-1 Created 
+ Container prosthesis-wear-tracking-service-2 Created 
+ Container prosthesis-wear-tracking-service-1 Created 
+ Container prosthesis-incident-tracker-1 Created 
+ Container prosthesis-discomfort-service-1 Created 
+ Container prosthesis-grafana-1 Starting 
+ Container prosthesis-jaeger-1 Starting 
+ Container prosthesis-rabbitmq-1 Starting 
+ Container prosthesis-keycloak-1 Starting 
+ Container prosthesis-n8n-1 Starting 
+ Container prosthesis-alertmanager-1 Starting 
+ Container prosthesis-consul-1 Starting 
+ Container prosthesis-loki-1 Starting 
+ Container prosthesis-ollama-1 Starting 
+ Container prosthesis-postgres-1 Starting 
+ Container prosthesis-prometheus-1 Starting 
+ Container prosthesis-promtail-1 Starting 
+ Container prosthesis-alertmanager-1 Started 
+ Container prosthesis-loki-1 Started 
+ Container prosthesis-consul-1 Started 
+ Container prosthesis-consul-1 Waiting 
+ Container prosthesis-ollama-1 Started 
+ Container prosthesis-jaeger-1 Started 
+ Container prosthesis-keycloak-1 Started 
+ Container prosthesis-keycloak-1 Waiting 
+ Container prosthesis-prometheus-1 Started 
+ Container prosthesis-n8n-1 Started 
+ Container prosthesis-rabbitmq-1 Started 
+ Container prosthesis-rabbitmq-1 Waiting 
+ Container prosthesis-postgres-1 Started 
+ Container prosthesis-postgres-1 Waiting 
+ Container prosthesis-grafana-1 Started 
+ Container prosthesis-promtail-1 Started 
+ Container prosthesis-consul-1 Healthy 
+ Container prosthesis-postgres-1 Healthy 
+ Container prosthesis-rabbitmq-1 Healthy 
+ Container prosthesis-patient-profile-service-1 Starting 
+ Container prosthesis-discomfort-service-1 Starting 
+ Container prosthesis-reporting-service-1 Starting 
+ Container prosthesis-notification-service-1 Starting 
+ Container prosthesis-incident-tracker-1 Starting 
+ Container prosthesis-reminder-service-1 Starting 
+ Container prosthesis-wear-tracking-service-1 Starting 
+ Container prosthesis-patient-profile-service-1 Started 
+ Container prosthesis-patient-profile-service-2 Starting 
+ Container prosthesis-discomfort-service-1 Started 
+ Container prosthesis-reporting-service-1 Started 
+ Container prosthesis-notification-service-1 Started 
+ Container prosthesis-incident-tracker-1 Started 
+ Container prosthesis-reminder-service-1 Started 
+ Container prosthesis-wear-tracking-service-1 Started 
+ Container prosthesis-wear-tracking-service-2 Starting 
+ Container prosthesis-patient-profile-service-2 Started 
+ Container prosthesis-wear-tracking-service-2 Started 
+ Container prosthesis-wear-tracking-service-3 Starting 
+ Container prosthesis-wear-tracking-service-3 Started 
+ Container prosthesis-keycloak-1 Healthy 
+ Container prosthesis-gateway-1 Starting 
+ Container prosthesis-gateway-1 Started 
+ Container prosthesis-reporting-service-1 Waiting 
+ Container prosthesis-loki-1 Waiting 
+ Container prosthesis-postgres-1 Waiting 
+ Container prosthesis-n8n-1 Waiting 
+ Container prosthesis-grafana-1 Waiting 
+ Container prosthesis-jaeger-1 Waiting 
+ Container prosthesis-patient-profile-service-2 Waiting 
+ Container prosthesis-patient-profile-service-1 Waiting 
+ Container prosthesis-incident-tracker-1 Waiting 
+ Container prosthesis-reminder-service-1 Waiting 
+ Container prosthesis-consul-1 Waiting 
+ Container prosthesis-wear-tracking-service-1 Waiting 
+ Container prosthesis-wear-tracking-service-2 Waiting 
+ Container prosthesis-wear-tracking-service-3 Waiting 
+ Container prosthesis-prometheus-1 Waiting 
+ Container prosthesis-gateway-1 Waiting 
+ Container prosthesis-notification-service-1 Waiting 
+ Container prosthesis-ollama-1 Waiting 
+ Container prosthesis-rabbitmq-1 Waiting 
+ Container prosthesis-alertmanager-1 Waiting 
+ Container prosthesis-discomfort-service-1 Waiting 
+ Container prosthesis-keycloak-1 Waiting 
+ Container prosthesis-promtail-1 Waiting 
+ Container prosthesis-keycloak-1 Healthy 
+ Container prosthesis-jaeger-1 Healthy 
+ Container prosthesis-reporting-service-1 Healthy 
+ Container prosthesis-alertmanager-1 Healthy 
+ Container prosthesis-reminder-service-1 Healthy 
+ Container prosthesis-promtail-1 Healthy 
+ Container prosthesis-prometheus-1 Healthy 
+ Container prosthesis-consul-1 Healthy 
+ Container prosthesis-grafana-1 Healthy 
+ Container prosthesis-postgres-1 Healthy 
+ Container prosthesis-incident-tracker-1 Healthy 
+ Container prosthesis-rabbitmq-1 Healthy 
+ Container prosthesis-n8n-1 Healthy 
+ Container prosthesis-loki-1 Healthy 
+ Container prosthesis-ollama-1 Healthy 
+ Container prosthesis-notification-service-1 Healthy 
+ Container prosthesis-discomfort-service-1 Healthy 
+ Container prosthesis-patient-profile-service-2 Healthy 
+ Container prosthesis-patient-profile-service-1 Healthy 
+ Container prosthesis-wear-tracking-service-1 Healthy 
+ Container prosthesis-wear-tracking-service-2 Healthy 
+ Container prosthesis-wear-tracking-service-3 Healthy 
+ Container prosthesis-gateway-1 Healthy 
+NAME                                   STATUS                    PORTS
+prosthesis-alertmanager-1              Up About a minute         0.0.0.0:9093->9093/tcp, [::]:9093->9093/tcp
+prosthesis-consul-1                    Up 59 seconds (healthy)   8300-8302/tcp, 8301-8302/udp, 8600/tcp, 8600/udp, 0.0.0.0:8500->8500/tcp, [::]:8500->8500/tcp
+prosthesis-discomfort-service-1        Up 51 seconds (healthy)   8000/tcp
+prosthesis-gateway-1                   Up 6 seconds (healthy)    0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+prosthesis-grafana-1                   Up 57 seconds             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+prosthesis-incident-tracker-1          Up 49 seconds (healthy)   0.0.0.0:8099->8000/tcp, [::]:8099->8000/tcp
+prosthesis-jaeger-1                    Up 59 seconds             4317-4318/tcp, 5775/udp, 5778/tcp, 9411/tcp, 14250/tcp, 14268/tcp, 6831-6832/udp, 0.0.0.0:16686->16686/tcp, [::]:16686->16686/tcp
+prosthesis-keycloak-1                  Up 59 seconds (healthy)   8443/tcp, 9000/tcp, 0.0.0.0:8180->8080/tcp, [::]:8180->8080/tcp
+prosthesis-loki-1                      Up 59 seconds             0.0.0.0:3100->3100/tcp, [::]:3100->3100/tcp
+prosthesis-n8n-1                       Up 58 seconds             0.0.0.0:5678->5678/tcp, [::]:5678->5678/tcp
+prosthesis-notification-service-1      Up 49 seconds (healthy)   8000/tcp
+prosthesis-ollama-1                    Up 59 seconds             11434/tcp
+prosthesis-patient-profile-service-1   Up 51 seconds (healthy)   8000/tcp
+prosthesis-patient-profile-service-2   Up 46 seconds (healthy)   8000/tcp
+prosthesis-postgres-1                  Up 58 seconds (healthy)   5432/tcp
+prosthesis-prometheus-1                Up 59 seconds             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+prosthesis-promtail-1                  Up 57 seconds             
+prosthesis-rabbitmq-1                  Up 58 seconds (healthy)   4369/tcp, 5671-5672/tcp, 15671/tcp, 15691-15692/tcp, 25672/tcp, 0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp
+prosthesis-reminder-service-1          Up 48 seconds (healthy)   8000/tcp
+prosthesis-reporting-service-1         Up 50 seconds (healthy)   8000/tcp
+prosthesis-wear-tracking-service-1     Up 47 seconds (healthy)   8000/tcp
+prosthesis-wear-tracking-service-2     Up 46 seconds (healthy)   8000/tcp
+prosthesis-wear-tracking-service-3     Up 45 seconds (healthy)   8000/tcp
+
+API Gateway:     http://localhost:8080/api/...
+Consul UI:       http://localhost:8500/ui
+RabbitMQ UI:     http://localhost:15672
+
+{
+    "error": "invalid_request",
+    "error_description": "missing bearer token"
+}

@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - { name: Prometheus, uid: prom, type: prometheus, url: http://prometheus:9090, isDefault: true }
+  - name: Loki
+    uid: loki
+    type: loki
+    url: http://loki:3100
+    jsonData:
+      derivedFields:                          # trace_id у лозі -> перехід до трасування в Jaeger
+        - name: trace_id
+          matcherRegex: '"trace_id":\s*"(\w+)"'
+          datasourceUid: jaeger
+          url: "$${__value.raw}"
+  - { name: Jaeger, uid: jaeger, type: jaeger, url: http://jaeger:16686 }

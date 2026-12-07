@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" font-family="Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><rect x="30" y="30" width="400" height="265.65999999999997" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="230.0" y="47.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#c2410c" style="">«FastAPI application»</text>
+<text x="230.0" y="65.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">wear_tracking.app</text>
+<line x1="30" y1="77.64" x2="430" y2="77.64" stroke="#c2410c" stroke-width="1.5"/>
+<text x="39.0" y="92.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">svc: Service</text>
+<text x="39.0" y="110.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">router: FastAPI</text>
+<line x1="30" y1="121.28" x2="430" y2="121.28" stroke="#c2410c" stroke-width="1.5"/>
+<text x="39.0" y="138.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">POST /wear-sessions → 202</text>
+<text x="39.0" y="155.9" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">GET /wear-sessions/active</text>
+<text x="39.0" y="173.7" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">GET /wear-sessions/{id}</text>
+<text x="39.0" y="191.6" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">POST /wear-sessions/{id}/stop</text>
+<text x="39.0" y="209.4" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">GET /wear-days/{day}</text>
+<text x="39.0" y="227.2" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">GET /sagas</text>
+<text x="39.0" y="245.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">on_reply(reminder.scheduled)</text>
+<text x="39.0" y="262.8" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">on_dlq(BreakRuleViolation)</text>
+<text x="39.0" y="280.7" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">saga_watchdog()</text>
+<rect x="30" y="470" width="400" height="113.1" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<text x="230.0" y="487.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#1f2937" style="">«Pydantic model»</text>
+<text x="230.0" y="505.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">StartSessionIn</text>
+<line x1="30" y1="517.64" x2="430" y2="517.64" stroke="#1f2937" stroke-width="1.5"/>
+<text x="39.0" y="532.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">patientId: UUID</text>
+<text x="39.0" y="550.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">prosthesisId: str | None</text>
+<text x="39.0" y="568.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">source: str = &#x27;app&#x27;</text>
+<rect x="30" y="640" width="400" height="140.92000000000002" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="230.0" y="657.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#4338ca" style="">«infrastructure»</text>
+<text x="230.0" y="675.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">common.svc.Discovery</text>
+<line x1="30" y1="687.64" x2="430" y2="687.64" stroke="#4338ca" stroke-width="1.5"/>
+<text x="39.0" y="702.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">CACHE_TTL = 2 s</text>
+<line x1="30" y1="713.46" x2="430" y2="713.46" stroke="#4338ca" stroke-width="1.5"/>
+<text x="39.0" y="730.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">register(), keep_registered()</text>
+<text x="39.0" y="748.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">instances(name) → Consul</text>
+<text x="39.0" y="765.9" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">call(name, method, path)</text>
+<rect x="520" y="30" width="380" height="202.2" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="710.0" y="47.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#334155" style="">«table»</text>
+<text x="710.0" y="65.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">wear_sessions</text>
+<line x1="520" y1="77.64" x2="900" y2="77.64" stroke="#334155" stroke-width="1.5"/>
+<text x="529.0" y="92.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">id uuid PK</text>
+<text x="529.0" y="110.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">patient_id uuid</text>
+<text x="529.0" y="128.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">prosthesis text</text>
+<text x="529.0" y="145.9" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">status text</text>
+<text x="529.0" y="163.7" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">started_at, ended_at timestamptz</text>
+<text x="529.0" y="181.6" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">regimen jsonb, source text</text>
+<text x="529.0" y="199.4" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">cancel_reason text</text>
+<text x="529.0" y="217.2" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">UNIQUE(patient_id) WHERE відкрита</text>
+<rect x="520" y="330" width="380" height="166.56" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="710.0" y="347.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#334155" style="">«table»</text>
+<text x="710.0" y="365.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">sagas</text>
+<line x1="520" y1="377.64" x2="900" y2="377.64" stroke="#334155" stroke-width="1.5"/>
+<text x="529.0" y="392.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">id uuid PK</text>
+<text x="529.0" y="410.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">session_id uuid FK</text>
+<text x="529.0" y="428.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">state text</text>
+<text x="529.0" y="445.9" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">deadline timestamptz</text>
+<text x="529.0" y="463.7" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">reason text</text>
+<text x="529.0" y="481.6" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">saga_log: step, at, details</text>
+<rect x="980" y="30" width="390" height="148.74" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="1175.0" y="47.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#a16207" style="">«table»</text>
+<text x="1175.0" y="65.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">outbox</text>
+<line x1="980" y1="77.64" x2="1370" y2="77.64" stroke="#a16207" stroke-width="1.5"/>
+<text x="989.0" y="92.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">id uuid PK (= eventId)</text>
+<text x="989.0" y="110.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">routing_key text</text>
+<text x="989.0" y="128.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">payload jsonb</text>
+<text x="989.0" y="145.9" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">created_at, published_at</text>
+<text x="989.0" y="163.7" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">attempts int</text>
+<rect x="980" y="300" width="390" height="113.1" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="1175.0" y="317.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#a16207" style="">«table»</text>
+<text x="1175.0" y="335.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">inbox</text>
+<line x1="980" y1="347.64" x2="1370" y2="347.64" stroke="#a16207" stroke-width="1.5"/>
+<text x="989.0" y="362.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">message_id uuid PK</text>
+<text x="989.0" y="380.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">routing_key, queue</text>
+<text x="989.0" y="398.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">received_at, processed_by</text>
+<rect x="980" y="500" width="390" height="176.56" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+<text x="1175.0" y="517.8" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#4338ca" style="">«infrastructure»</text>
+<text x="1175.0" y="535.6" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#111" style="">common.svc.Service</text>
+<line x1="980" y1="547.64" x2="1370" y2="547.64" stroke="#4338ca" stroke-width="1.5"/>
+<text x="989.0" y="562.5" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">db: asyncpg.Pool</text>
+<text x="989.0" y="580.3" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">bus: aio_pika</text>
+<text x="989.0" y="598.1" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">discovery: Discovery</text>
+<line x1="980" y1="609.1000000000001" x2="1370" y2="609.1000000000001" stroke="#4338ca" stroke-width="1.5"/>
+<text x="989.0" y="625.9" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">outbox_add(conn, key, data)</text>
+<text x="989.0" y="643.7" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">relay_loop() → publish</text>
+<text x="989.0" y="661.6" font-size="13.5" text-anchor="start" font-weight="normal" fill="#111" style="">consume(handler) + inbox dedup</text>
+<defs><marker id="a1040093" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#334155" stroke-width="2"/></marker></defs>
+<path d="M430.0 200.0 L520.0 160.0" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1040093)"/>
+<rect x="418.1" y="159.5" width="113.9" height="17.5" fill="#fff" opacity="0.85"/>
+<text x="475.0" y="172.0" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#334155" style="">INSERT/UPDATE</text>
+<defs><marker id="a1040093" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#334155" stroke-width="2"/></marker></defs>
+<path d="M430.0 260.0 L520.0 400.0" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1040093)"/>
+<rect x="412.6" y="309.5" width="124.8" height="17.5" fill="#fff" opacity="0.85"/>
+<text x="475.0" y="322.0" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#334155" style="">1 сесія — 1 сага</text>
+<defs><marker id="a1040093" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#334155" stroke-width="2"/></marker></defs>
+<path d="M900.0 400.0 L900.0 210.0 L980.0 120.0" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1040093)"/>
+<defs><marker id="a30196160" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#a16207" stroke-width="2"/></marker></defs>
+<path d="M430.0 230.0 L980.0 110.0" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a30196160)"/>
+<rect x="701.2" y="135.1" width="139.7" height="17.5" fill="#fff" opacity="0.85"/>
+<text x="771.0" y="147.6" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#a16207" style="">та сама транзакція</text>
+<defs><marker id="a1040093" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#334155" stroke-width="2"/></marker></defs>
+<path d="M230.0 470.0 L230.0 440.0" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1040093)"/>
+<rect x="235.0" y="446.5" width="43.1" height="17.5" fill="#fff" opacity="0.85"/>
+<text x="238.0" y="459.0" font-size="13.5" text-anchor="start" font-weight="normal" fill="#334155" style="">«use»</text>
+<defs><marker id="a1040093" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#334155" stroke-width="2"/></marker></defs>
+<path d="M230.0 640.0 L230.0 615.0" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1040093)"/>
+<defs><marker id="a30835150" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#4338ca" stroke-width="2"/></marker></defs>
+<path d="M430.0 700.0 L980.0 600.0" fill="none" stroke="#4338ca" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a30835150)"/>
+<rect x="609.2" y="629.5" width="191.6" height="17.5" fill="#fff" opacity="0.85"/>
+<text x="705.0" y="642.0" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#4338ca" style="">успадковує інфраструктуру</text>
+<defs><marker id="a30196160" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#a16207" stroke-width="2"/></marker></defs>
+<path d="M1175.0 500.0 L1175.0 390.0" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a30196160)"/></svg>

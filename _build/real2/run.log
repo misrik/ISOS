@@ -1,0 +1,20 @@
+t_deploy: /Users/polinka/soa/_build/real2/png/t_deploy.png
+t_ps: /Users/polinka/soa/_build/real2/png/t_ps.png
+t_startup: /Users/polinka/soa/_build/real2/png/t_startup.png
+t_chain: /Users/polinka/soa/_build/real2/png/t_chain.png
+t_profile: /Users/polinka/soa/_build/real2/png/t_profile.png
+t_discomfort: /Users/polinka/soa/_build/real2/png/t_discomfort.png
+t_reminder: /Users/polinka/soa/_build/real2/png/t_reminder.png
+t_report: /Users/polinka/soa/_build/real2/png/t_report.png
+t_sync_logs: /Users/polinka/soa/_build/real2/png/t_sync_logs.png
+t_async_logs: /Users/polinka/soa/_build/real2/png/t_async_logs.png
+t_scale: /Users/polinka/soa/_build/real2/png/t_scale.png
+t_lb: /Users/polinka/soa/_build/real2/png/t_lb.png
+t_async: /Users/polinka/soa/_build/real2/png/t_async.png
+ok consul
+ok rabbit
+t_fail: /Users/polinka/soa/_build/real2/png/t_fail.png
+ok critical
+t_fail2: /Users/polinka/soa/_build/real2/png/t_fail2.png
+t_reliability: /Users/polinka/soa/_build/real2/png/t_reliability.png
+DONE

@@ -1,0 +1,6 @@
+CREATE DATABASE profile_db;
+CREATE DATABASE wear_db;
+CREATE DATABASE discomfort_db;
+CREATE DATABASE reminder_db;
+CREATE DATABASE notification_db;
+CREATE DATABASE reporting_db;

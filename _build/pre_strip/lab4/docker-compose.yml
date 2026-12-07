@@ -1,0 +1,173 @@
+name: prosthesis
+
+# Спільні налаштування для всіх доменних сервісів
+x-service: &service
+  restart: unless-stopped
+  networks: [backend]
+  depends_on:
+    consul:   { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+    postgres: { condition: service_healthy }
+
+x-env: &env
+  CONSUL_URL: http://consul:8500
+  RABBIT_URL: amqp://${RABBITMQ_DEFAULT_USER}:${RABBITMQ_DEFAULT_PASS}@rabbitmq:5672/
+  DEMO_SECONDS_PER_MINUTE: ${DEMO_SECONDS_PER_MINUTE}
+  TZ: Europe/Kyiv
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile.agents }
+  networks: [backend]
+  environment: &agent_env
+    GATEWAY_URL: http://gateway:8000
+    LLM_BASE_URL: http://ollama:11434/v1
+    LLM_MODEL: ${LLM_MODEL}
+    MCP_TOKEN: ${MCP_TOKEN}
+    A2A_TOKEN: ${A2A_TOKEN}
+    RABBIT_URL: amqp://${RABBITMQ_DEFAULT_USER}:${RABBITMQ_DEFAULT_PASS}@rabbitmq:5672/
+    TZ: Europe/Kyiv
+  depends_on: [gateway, ollama]
+
+services:
+  # ------------------------------------------------------------ інфраструктура
+  consul:                       # service discovery + health checks
+    image: hashicorp/consul:1.20
+    command: agent -dev -client=0.0.0.0 -ui -log-level=warn
+    ports: ["8500:8500"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "consul", "members"]
+      interval: 5s
+      retries: 20
+
+  rabbitmq:                     # message broker
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+sbwt none +sbwtdcpu none +sbwtdio none"  # без busy-wait
+    ports: ["15672:15672"]      # веб-консоль керування
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 30
+
+  postgres:                     # окрема БД для кожного сервісу
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./infra/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      retries: 20
+
+  # ------------------------------------------------------------ edge / API gateway
+  gateway:
+    <<: *service
+    build: { context: ., args: { SERVICE: gateway } }
+    environment:
+      <<: *env
+      SERVICE_NAME: edge-gateway
+      UPSTREAM_TIMEOUT: "8"
+    ports: ["8080:8000"]        # єдина точка входу для клієнтів
+    depends_on:
+      consul: { condition: service_healthy }
+
+  # ------------------------------------------------------------ доменні мікросервіси
+  patient-profile-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: patient-profile } }
+    environment:
+      <<: *env
+      SERVICE_NAME: patient-profile-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/profile_db
+
+  wear-tracking-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: wear-tracking } }
+    environment:
+      <<: *env
+      SERVICE_NAME: wear-tracking-service
+      SAGA_TIMEOUT_SECONDS: "8"
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/wear_db
+      CHAIN_NEXT: patient-profile-service
+
+  discomfort-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: discomfort } }
+    environment:
+      <<: *env
+      SERVICE_NAME: discomfort-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/discomfort_db
+      CHAIN_NEXT: wear-tracking-service
+
+  reminder-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: reminder } }
+    environment:
+      <<: *env
+      SERVICE_NAME: reminder-service
+      REMINDER_FAIL_ALL: "false"
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/reminder_db
+
+  notification-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: notification } }
+    environment:
+      <<: *env
+      SERVICE_NAME: notification-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/notification_db
+
+  reporting-service:
+    <<: *service
+    build: { context: ., args: { SERVICE: reporting } }
+    environment:
+      <<: *env
+      SERVICE_NAME: reporting-service
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/reporting_db
+
+  # ------------------------------------------------------------ ЛР4: AI-агенти
+  ollama:                       # локальна LLM з OpenAI-сумісним API (function calling)
+    image: ollama/ollama:0.12.3
+    volumes: ["ollama:/root/.ollama"]
+    environment: { OLLAMA_KEEP_ALIVE: "60m", OLLAMA_NUM_PARALLEL: "1" }
+    networks: [backend]
+
+  mcp-server:                   # MCP (Streamable HTTP) для REST API
+    <<: *agent
+    command: ["python", "-m", "agents.mcp_server"]
+    ports: ["8090:8090"]
+    restart: unless-stopped
+
+  producer-agent:               # A2A: агент-продюсер
+    <<: *agent
+    command: ["python", "-m", "agents.producer_agent"]
+    ports: ["8101:8101"]
+    restart: unless-stopped
+
+  care-agent:                   # A2A: агент-консьюмер (RabbitMQ) + клієнт продюсера
+    <<: *agent
+    command: ["python", "-m", "agents.care_agent"]
+    ports: ["8102:8102"]
+    restart: unless-stopped
+    depends_on: [gateway, ollama, producer-agent]
+
+  agent-cli:                    # запуск клієнтів: docker compose run --rm agent-cli python -m agents.fc_client "..."
+    <<: *agent
+    profiles: ["cli"]
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pgdata:
+  ollama:
+    name: prosthesis_ollama
+    external: true   # модель (~2 ГБ) зберігається між перезапусками

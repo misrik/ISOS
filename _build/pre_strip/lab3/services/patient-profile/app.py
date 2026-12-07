@@ -1,0 +1,106 @@
+"""patient-profile-service – контекст Patient & Prosthesis Profile.
+
+Пацієнти та призначений лікарем режим носіння (WearRegimen).
+Публікує: profile.patient.registered, profile.regimen.prescribed
+"""
+import uuid
+
+from fastapi import HTTPException
+from pydantic import BaseModel, Field
+
+from common.svc import create_app, outbox_add, to_json
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS patients (
+    id          uuid PRIMARY KEY,
+    full_name   text NOT NULL,
+    timezone    text NOT NULL,
+    clinician   text,
+    created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS regimens (
+    patient_id              uuid PRIMARY KEY REFERENCES patients(id),
+    max_continuous_wear_min int  NOT NULL,
+    break_duration_min      int  NOT NULL,
+    daily_target_min        int  NOT NULL,
+    prescribed_at           timestamptz NOT NULL DEFAULT now()
+);
+"""
+
+app, svc = create_app("patient-profile-service", schema=SCHEMA)
+
+
+class PatientIn(BaseModel):
+    fullName: str
+    timezone: str = "Europe/Kyiv"
+    clinician: str | None = None
+
+
+class RegimenIn(BaseModel):
+    maxContinuousWearMin: int = Field(gt=0, le=24 * 60)
+    breakDurationMin: int = Field(gt=0, le=240)
+    dailyTargetMin: int = Field(gt=0, le=24 * 60)
+
+
+def _regimen(r) -> dict:
+    return {
+        "maxContinuousWearMin": r["max_continuous_wear_min"],
+        "breakDurationMin": r["break_duration_min"],
+        "dailyTargetMin": r["daily_target_min"],
+        "prescribedAt": to_json(r["prescribed_at"]),
+    }
+
+
+@app.post("/patients", status_code=201)
+async def register_patient(body: PatientIn):
+    pid = uuid.uuid4()
+    async with svc.db.acquire() as conn, conn.transaction():   # дані + outbox в одній транзакції
+        row = await conn.fetchrow(
+            "INSERT INTO patients(id, full_name, timezone, clinician) VALUES($1,$2,$3,$4) RETURNING *",
+            pid, body.fullName, body.timezone, body.clinician,
+        )
+        patient = {"id": str(pid), "fullName": row["full_name"], "timezone": row["timezone"],
+                   "clinician": row["clinician"]}
+        await outbox_add(conn, "profile.patient.registered", {"patientId": str(pid), **patient})
+    return patient
+
+
+@app.get("/patients/{patient_id}")
+async def get_patient(patient_id: uuid.UUID):
+    row = await svc.db.fetchrow("SELECT * FROM patients WHERE id=$1", patient_id)
+    if not row:
+        raise HTTPException(404, "Patient not found")
+    reg = await svc.db.fetchrow("SELECT * FROM regimens WHERE patient_id=$1", patient_id)
+    return {"id": str(row["id"]), "fullName": row["full_name"], "timezone": row["timezone"],
+            "clinician": row["clinician"], "regimen": _regimen(reg) if reg else None}
+
+
+@app.put("/patients/{patient_id}/regimen")
+async def prescribe_regimen(patient_id: uuid.UUID, body: RegimenIn):
+    async with svc.db.acquire() as conn, conn.transaction():
+        return await _prescribe(conn, patient_id, body)
+
+
+async def _prescribe(conn, patient_id, body):
+    if not await conn.fetchval("SELECT 1 FROM patients WHERE id=$1", patient_id):
+        raise HTTPException(404, "Patient not found")
+    row = await conn.fetchrow(
+        """INSERT INTO regimens(patient_id, max_continuous_wear_min, break_duration_min, daily_target_min)
+           VALUES($1,$2,$3,$4)
+           ON CONFLICT (patient_id) DO UPDATE SET max_continuous_wear_min=EXCLUDED.max_continuous_wear_min,
+               break_duration_min=EXCLUDED.break_duration_min, daily_target_min=EXCLUDED.daily_target_min,
+               prescribed_at=now()
+           RETURNING *""",
+        patient_id, body.maxContinuousWearMin, body.breakDurationMin, body.dailyTargetMin,
+    )
+    regimen = _regimen(row)
+    await outbox_add(conn, "profile.regimen.prescribed", {"patientId": str(patient_id), **regimen})
+    return {"patientId": str(patient_id), **regimen}
+
+
+@app.get("/patients/{patient_id}/regimen")
+async def get_regimen(patient_id: uuid.UUID):
+    row = await svc.db.fetchrow("SELECT * FROM regimens WHERE patient_id=$1", patient_id)
+    if not row:
+        raise HTTPException(404, "No wear regimen prescribed")
+    return {"patientId": str(patient_id), **_regimen(row)}

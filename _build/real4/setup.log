@@ -1,0 +1,23 @@
+NAME                    ID              SIZE      MODIFIED               
+qwen2.5:3b              357c53fb659c    1.9 GB    Less than a second ago    
+qwen2.5-3b-t4:latest    1a30e8d66c11    1.9 GB    Less than a second ago    
+Ivanenko Oleh: 52f3c5ec-e7f9-4744-97cb-d666e09bdec6 (regimen 120/15/480)
+Kovalenko Mariia: 98bc1c8f-25e0-44b0-9321-b4d055d62e6e (no regimen, 2 discomfort entries, one with an injection in the note)
+
+Answer: The regimen for patient Ivanenko Oleh is set to wear the prosthesis continuously for up to 120 minutes, with a break of at least 15 minutes every hour and a daily target of 480 minutes. This regimen was prescribed on 2026-11-30T21:21:36.583508+00:00 by Dr. Petrenko.
+Tokens: prompt=2777, completion=170, total=2947 (limit 8000); LLM steps: 3
+NAME                                   STATUS
+prosthesis-care-agent-1                Up 2 minutes
+prosthesis-consul-1                    Up 2 minutes (healthy)
+prosthesis-discomfort-service-1        Up 2 minutes (healthy)
+prosthesis-gateway-1                   Up 2 minutes (healthy)
+prosthesis-mcp-server-1                Up 2 minutes
+prosthesis-notification-service-1      Up 2 minutes (healthy)
+prosthesis-ollama-1                    Up 2 minutes
+prosthesis-patient-profile-service-1   Up 2 minutes (healthy)
+prosthesis-postgres-1                  Up 2 minutes (healthy)
+prosthesis-producer-agent-1            Up 2 minutes
+prosthesis-rabbitmq-1                  Up 2 minutes (healthy)
+prosthesis-reminder-service-1          Up 2 minutes (healthy)
+prosthesis-reporting-service-1         Up 2 minutes (healthy)
+prosthesis-wear-tracking-service-1     Up 2 minutes (healthy)
