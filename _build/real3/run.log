@@ -1,9 +1,0 @@
-t3_success: /Users/polinka/soa/_build/real3/png/t3_success.png
-t3_success_logs: /Users/polinka/soa/_build/real3/png/t3_success_logs.png
-t3_dlq: /Users/polinka/soa/_build/real3/png/t3_dlq.png
-t3_dlq_msg: /Users/polinka/soa/_build/real3/png/t3_dlq_msg.png
-t3_timeout: /Users/polinka/soa/_build/real3/png/t3_timeout.png
-t3_outbox: /Users/polinka/soa/_build/real3/png/t3_outbox.png
-t3_inbox: /Users/polinka/soa/_build/real3/png/t3_inbox.png
-t3_psql: /Users/polinka/soa/_build/real3/png/t3_psql.png
-DONE
