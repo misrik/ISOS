@@ -96,7 +96,7 @@ prosthesis = {
         {"clientId": "patient-app", "name": "Patient mobile app", "publicClient": True,
          "standardFlowEnabled": True, "directAccessGrantsEnabled": False,
          "redirectUris": [f"{APP}/auth/callback"], "webOrigins": [APP],
-         "attributes": {"pkce.code.challenge.method": "S256"},
+         "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": f"{APP}/*"},
          "defaultClientScopes": DEFAULT,
          "optionalClientScopes": ["profile.read", "wear.read", "wear.write", "discomfort.read",
                                   "discomfort.write", "reminders.read"]},

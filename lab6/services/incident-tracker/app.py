@@ -69,7 +69,8 @@ async def correlate(conn, row, alertname: str | None):
     await conn.execute("SELECT pg_advisory_xact_lock(hashtext($1))", alertname)
     root = await conn.fetchval(
         f"""SELECT key FROM tickets WHERE alertname=$1 AND status='Open' AND correlated_with IS NULL AND id<>$2
-              AND created_at > now() - interval '{BURST}' ORDER BY id LIMIT 1""", alertname, row["id"])
+              AND updated_at > now() - interval '{BURST}' ORDER BY id LIMIT 1""", alertname, row["id"])
+    # updated_at, not created_at: a reopened ticket (same alert fingerprint firing again) is old by creation time
     if root is None:
         return row
     log.info("Ticket %s correlated with %s (%s burst)", row["key"], root, alertname)

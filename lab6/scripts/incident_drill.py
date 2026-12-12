@@ -3,7 +3,7 @@ import json
 import subprocess
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,10 +43,18 @@ def wait(pred, timeout, step=3):
 
 
 START = max([x["id"] for x in tickets()] or [0])
+STARTED = datetime.now(timezone.utc)
+
+
+def fresh(x):
+    # a ticket of this drill: created now, or reopened - the tracker keeps one ticket per alert fingerprint,
+    # so an alert that already fired earlier on this stand reopens its old ticket with a new starts_at
+    starts = x.get("starts_at")
+    return x["id"] > START or bool(starts and datetime.fromisoformat(starts.replace("Z", "+00:00")) >= STARTED)
 
 
 def new_tickets(pred=lambda x: True):
-    return [x for x in tickets() if x["id"] > START and pred(x)]
+    return [x for x in tickets() if fresh(x) and pred(x)]
 
 
 # 0. the LLM runs on CPU: load the model before the drill, otherwise the first triage also waits for the model load
