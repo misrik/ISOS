@@ -9,10 +9,6 @@ groups:
           summary: "Instance {{ $labels.job }} ({{ $labels.container }}) is down"
           description: "Prometheus cannot scrape metrics from {{ $labels.instance }} for more than 10 s (node down)."
 
-      # InstanceDown sees only targets that are still in Consul. An instance that was stopped (it deregisters
-      # itself) or removed by Consul after CONSUL_DEREGISTER_AFTER disappears from scraping, its `up` series
-      # goes stale and InstanceDown would resolve although the node is still gone. This rule compares the
-      # number of targets of a service with the maximum over the last 10 minutes.
       - alert: InstanceMissing
         expr: |
           max_over_time(count by (job) (up{job!~"prometheus|rabbitmq"})[10m:15s])

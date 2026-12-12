@@ -86,10 +86,8 @@ def to_json(value: Any) -> Any:
     return value
 
 
-# --------------------------------------------------------------------------- discovery
-# A request may be repeated on another instance only if repeating it cannot apply it twice.
 IDEMPOTENT = {"GET", "HEAD", "OPTIONS", "PUT", "DELETE"}
-NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)   # the request never reached the instance
+NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 
 
 class Discovery:
@@ -176,8 +174,6 @@ class Discovery:
             except httpx.TransportError as exc:
                 self._cache.pop(name, None)
                 if not isinstance(exc, NOT_SENT) and method.upper() not in IDEMPOTENT:
-                    # e.g. ReadTimeout on POST: the instance may be slow, not dead, and may already have
-                    # written the data - a retry on another instance could create a duplicate
                     log.warning("HTTP %s %s: no response from %s (%s) -> not retried, the request may have "
                                 "been applied", method, name, sid, type(exc).__name__)
                     raise HTTPException(504, f"{name}: no response from {sid}; {method} is not retried "
@@ -193,7 +189,6 @@ class Discovery:
         raise HTTPException(503, f"{name} unavailable: {last_error}")
 
 
-# --------------------------------------------------------------------------- messaging
 Handler = Callable[[dict, "asyncpg.Connection | None"], Awaitable[None]]
 
 
@@ -366,7 +361,6 @@ class Bus:
         log.info("RabbitMQ: consuming queue %s, bindings=%s", queue_name, bindings)
 
 
-# --------------------------------------------------------------------------- app factory
 class Service:
     def __init__(self) -> None:
         self.discovery = Discovery()

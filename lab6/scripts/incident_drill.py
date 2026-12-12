@@ -47,8 +47,6 @@ STARTED = datetime.now(timezone.utc)
 
 
 def fresh(x):
-    # a ticket of this drill: created now, or reopened - the tracker keeps one ticket per alert fingerprint,
-    # so an alert that already fired earlier on this stand reopens its old ticket with a new starts_at
     starts = x.get("starts_at")
     return x["id"] > START or bool(starts and datetime.fromisoformat(starts.replace("Z", "+00:00")) >= STARTED)
 
@@ -57,13 +55,11 @@ def new_tickets(pred=lambda x: True):
     return [x for x in tickets() if fresh(x) and pred(x)]
 
 
-# 0. the LLM runs on CPU: load the model before the drill, otherwise the first triage also waits for the model load
 t0 = time.time()
 subprocess.run(["docker", "compose", "exec", "-T", "ollama", "ollama", "run", "qwen2.5-3b-t2", "Reply OK"],
-               cwd=ROOT, capture_output=True, stdin=subprocess.DEVNULL, timeout=600)   # no stdin: ollama would read it
+               cwd=ROOT, capture_output=True, stdin=subprocess.DEVNULL, timeout=600)
 say(f"LLM warm-up: model qwen2.5-3b-t2 (2 CPU) loaded in {time.time() - t0:.0f} s")
 
-# 1. latency
 say("scenario 1: chaos delay 900 ms on wear-tracking-service-2")
 out = sh("python3", "-I", "scripts/chaos.py", "wear-tracking-service", "2", "--delay", "900")
 c2 = json.loads(out.split("-> ", 1)[1])["instance"]
@@ -87,7 +83,6 @@ if other:
     n = len(other) + 1
     say(f"   {linked} of {n} p99 tickets correlated with the first one -> {n - linked} LLM call(s) instead of {n}")
 
-# 2. node down
 say("scenario 2: docker pause prosthesis-wear-tracking-service-3 (node down)")
 sh("docker", "pause", "prosthesis-wear-tracking-service-3")
 st = wait(lambda: [k for k, v in alerts().items() if k[0] == "InstanceDown" and v == "active"], 120)
@@ -105,7 +100,6 @@ say("docker unpause: instance is back")
 t = wait(lambda: new_tickets(lambda x: down(x) and x["status"] == "Resolved"), 180)
 say(f"alert resolved -> ticket {t[0]['key']} closed" if t else "InstanceDown ticket was not closed")
 
-# 2b. node down: the instance is stopped and leaves the registry -> InstanceDown cannot see it
 say("scenario 2b: docker stop prosthesis-wear-tracking-service-3 (instance leaves Consul)")
 sh("docker", "stop", "prosthesis-wear-tracking-service-3")
 st = wait(lambda: [k for k, v in alerts().items() if k[0] == "InstanceMissing" and v == "active"], 180)
@@ -120,7 +114,6 @@ say("docker start: instance registered again")
 t = wait(lambda: new_tickets(lambda x: miss(x) and x["status"] == "Resolved"), 240)
 say(f"alert resolved -> ticket {t[0]['key']} closed" if t else "InstanceMissing ticket was not closed")
 
-# 3. replication lag
 say("scenario 3: docker compose stop rabbitmq (events pile up in the outbox)")
 sh("docker", "compose", "stop", "rabbitmq")
 st = wait(lambda: [k for k, v in alerts().items() if k[0] == "ReplicationLag" and v == "active"], 150)

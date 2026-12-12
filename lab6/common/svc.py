@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS inbox (
 INSTANCE = socket.gethostname()[:12]
 WHO = f"{SERVICE_NAME}@{INSTANCE}"
 
-from common import observability as obs   # noqa: E402
+from common import observability as obs
 
 obs.setup_logging(SERVICE_NAME, INSTANCE)
 obs.setup_tracing(SERVICE_NAME, INSTANCE)
@@ -87,10 +87,8 @@ def to_json(value: Any) -> Any:
     return value
 
 
-# --------------------------------------------------------------------------- discovery
-# A request may be repeated on another instance only if repeating it cannot apply it twice.
 IDEMPOTENT = {"GET", "HEAD", "OPTIONS", "PUT", "DELETE"}
-NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)   # the request never reached the instance
+NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 
 
 class Discovery:
@@ -180,8 +178,6 @@ class Discovery:
             except httpx.TransportError as exc:
                 self._cache.pop(name, None)
                 if not isinstance(exc, NOT_SENT) and method.upper() not in IDEMPOTENT:
-                    # e.g. ReadTimeout on POST: the instance may be slow, not dead, and may already have
-                    # written the data - a retry on another instance could create a duplicate
                     log.warning("HTTP %s %s: no response from %s (%s) -> not retried, the request may have "
                                 "been applied", method, name, sid, type(exc).__name__)
                     raise HTTPException(504, f"{name}: no response from {sid}; {method} is not retried "
@@ -198,7 +194,6 @@ class Discovery:
         raise HTTPException(503, f"{name} unavailable: {last_error}")
 
 
-# --------------------------------------------------------------------------- messaging
 Handler = Callable[[dict, "asyncpg.Connection | None"], Awaitable[None]]
 
 
@@ -402,7 +397,6 @@ class Bus:
         log.info("RabbitMQ: consuming queue %s, bindings=%s", queue_name, bindings)
 
 
-# --------------------------------------------------------------------------- app factory
 class Service:
     def __init__(self) -> None:
         self.discovery = Discovery()
@@ -466,7 +460,6 @@ def create_app(
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException):
-        # security errors carry an RFC 6750-style body {"error", "error_description"}: return it as is
         body = exc.detail if isinstance(exc.detail, dict) else {"detail": exc.detail}
         return JSONResponse(body, status_code=exc.status_code, headers=exc.headers)
     obs.instrument_app(app)

@@ -52,7 +52,6 @@ _print = print
 
 
 def print(*a, **k):
-    """Output only for the selected parts (argv[5], e.g. 1-4); the steps themselves always run."""
     if CUR in SEL:
         _print(*a, **k)
 
@@ -78,7 +77,7 @@ none_alg = base64.urlsafe_b64encode(b'{"alg":"none","typ":"JWT"}').rstrip(b"=").
 show("GET /api/patients (alg=none)", *call("GET", "/api/patients?name=Ivan", none_alg))
 
 section(2)
-pid = claims(PAT)["sub"]                     # patient record id = Keycloak user id of the patient account
+pid = claims(PAT)["sub"]
 show("POST /api/patients (profile.write, accountId)", *call("POST", "/api/patients", CLIN,
      {"fullName": "Ivanenko Oleh", "accountId": pid}))
 st, _, b = call("POST", "/api/patients", CLIN, {"fullName": "Other Patient LR5"})

@@ -30,16 +30,11 @@ ALTER TABLE tickets ADD COLUMN IF NOT EXISTS alertname text;
 ALTER TABLE tickets ADD COLUMN IF NOT EXISTS correlated_with text;   -- key of the first ticket of the alert burst
 """
 
-# Alert correlation: one fault often fires the same alert on several services at once (a slow shard raises p99 of
-# every caller). Only the first ticket of such a burst goes to the LLM; the rest point to it, so the CPU-bound
-# LLM gets one request per incident instead of one per symptom.
 BURST = "10 minutes"
 
 
 app, svc = create_app("incident-tracker", schema=SCHEMA, use_bus=False)
 
-# The tracker is an operations tool outside the Keycloak realm of the application (AUTH_MODE=off), so its API
-# is protected with a separate service token that only n8n has; the HTML board is published on localhost only.
 API_TOKEN = os.environ["INCIDENT_API_TOKEN"]
 
 
@@ -50,7 +45,7 @@ def require_token(authorization: str = Header(default="")) -> None:
 
 class TicketIn(BaseModel):
     fingerprint: str
-    status: str                       # firing | resolved
+    status: str
     title: str
     severity: str = "warning"
     service: str | None = None
@@ -63,14 +58,12 @@ class TicketIn(BaseModel):
 
 
 async def correlate(conn, row, alertname: str | None):
-    """Link a newly opened ticket to the open root ticket of the same alert burst (if there is one)."""
     if not alertname:
         return row
     await conn.execute("SELECT pg_advisory_xact_lock(hashtext($1))", alertname)
     root = await conn.fetchval(
         f"""SELECT key FROM tickets WHERE alertname=$1 AND status='Open' AND correlated_with IS NULL AND id<>$2
               AND updated_at > now() - interval '{BURST}' ORDER BY id LIMIT 1""", alertname, row["id"])
-    # updated_at, not created_at: a reopened ticket (same alert fingerprint firing again) is old by creation time
     if root is None:
         return row
     log.info("Ticket %s correlated with %s (%s burst)", row["key"], root, alertname)

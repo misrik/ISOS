@@ -61,7 +61,7 @@ def iff(id_, name, pos, left, op, right=None):
 
 
 STR_EQ = {"type": "string", "operation": "equals"}
-TRACKER_AUTH = {"Authorization": "=Bearer {{ $env.INCIDENT_API_TOKEN }}"}     # service token of incident-tracker
+TRACKER_AUTH = {"Authorization": "=Bearer {{ $env.INCIDENT_API_TOKEN }}"}
 nodes = [
     {"id": "n1", "name": "Alertmanager webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2,
      "position": [0, 300], "webhookId": "7f1d2c40-5a6b-4c3d-9e8f-alertmanager1",

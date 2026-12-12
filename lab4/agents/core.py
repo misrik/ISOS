@@ -75,7 +75,6 @@ class ProsthesisAPI:
         return r
 
 
-# =========================================================================== Guardrails
 class GuardrailError(Exception):
     pass
 
@@ -109,7 +108,6 @@ class TokenBudget:
             self.used_completion += usage.completion_tokens or 0
 
 
-# Level 3: prompt injection
 INJECTION_PATTERNS = [
     r"ignore (all |any )?(the )?(previous|prior|above) (instructions|rules)",
     r"disregard (the |all )?(previous|above|system)",
@@ -149,7 +147,7 @@ def sanitize_tool_output(obj: Any, max_chars: int) -> tuple[str, list[str]]:
         return v
 
     text = json.dumps(walk(obj), ensure_ascii=False)
-    if len(text) > max_chars:                     # keep the result valid JSON for the model
+    if len(text) > max_chars:
         text = json.dumps({"truncated": True, "preview": text[:max_chars - 60]}, ensure_ascii=False)
     return text, flags
 
@@ -217,13 +215,10 @@ def normalize_name(ref: str) -> str:
 
 
 def _fold(text: str) -> str:
-    """Lower case + Latin letters to Cyrillic, so 'Kovalenko' and 'Коваленко' compare equal."""
     return text.lower().translate(_LAT2CYR)
 
 
 def named_in_prompt(patient: dict, prompt: str) -> bool:
-    """Level 3 data-scope check: the user must have named exactly this patient - by id or by every word
-    of the full name as whole words (a common prefix like 'Koval' does not match 'Kovalchuk')."""
     if patient["id"].lower() in prompt.lower():
         return True
     words = set(re.findall(r"\w+", _fold(prompt)))
@@ -234,13 +229,10 @@ _CHANGE_INTENT = re.compile(r"\b(change|replace|update|modify|adjust|змін\w*
 
 
 def asks_to_change(prompt: str) -> bool:
-    """Overwriting an existing regimen needs an explicit request in the user's own words."""
     return bool(_CHANGE_INTENT.search(prompt))
 
 
 def prescribe_safely(api: ProsthesisAPI, pid: str, replaceExisting: bool = False, **regimen) -> dict:
-    """'Prescribe if there is none yet' is enforced by the tool, not left to the model: without
-    replaceExisting an existing regimen is never overwritten."""
     if not replaceExisting:
         cur = api.get_regimen(pid)
         if cur["status"] == 200:
@@ -310,7 +302,7 @@ class AgentRun:
     trace: list[dict] = field(default_factory=list)
     budget: TokenBudget | None = None
     stopped_by: str | None = None
-    actions: list[str] = field(default_factory=list)   # write calls and their real status, not the model's words
+    actions: list[str] = field(default_factory=list)
 
 
 class ToolAgent:
@@ -318,7 +310,7 @@ class ToolAgent:
                  allowed: set[str] | None = None, api: ProsthesisAPI | None = None):
         self.llm = OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY, timeout=600)
         self.api = api or ProsthesisAPI()
-        self.tools = {k: v for k, v in tools.items() if not allowed or k in allowed}   # allowlist
+        self.tools = {k: v for k, v in tools.items() if not allowed or k in allowed}
         self.system_prompt = system_prompt
         self.log = logging.getLogger(name)
 
@@ -333,7 +325,7 @@ class ToolAgent:
             say(f"[guardrail] {e}")
             return run
         self._prompt = prompt
-        self._done: dict[str, str] = {}                 # write calls already executed in this run
+        self._done: dict[str, str] = {}
         messages: list[dict] = [{"role": "system", "content": self.system_prompt},
                                 {"role": "user", "content": prompt}]
         specs = [t.spec() for t in self.tools.values()]
@@ -356,9 +348,6 @@ class ToolAgent:
             if not msg.tool_calls:
                 run.answer = (msg.content or "").strip()
                 return run
-            # One tool call per step: a conditional chain ("if there is no regimen, prescribe") is decided
-            # by the model only after it sees the previous result. Small models and some servers (Ollama)
-            # ignore parallel_tool_calls=False and plan the whole chain at once - the rest is discarded.
             calls = msg.tool_calls[:1]
             if len(msg.tool_calls) > 1:
                 say(f"  [guardrail] the model proposed {len(msg.tool_calls)} calls at once - only the first one is "
@@ -404,7 +393,7 @@ class ToolAgent:
                                                  "asks to change the regimen"}), "flags": [],
                     "action": f"{name}: blocked (replaceExisting not requested)"}
         key = name + json.dumps(data, sort_keys=True)
-        if tool.writes and key in self._done:            # the same write twice in one run
+        if tool.writes and key in self._done:
             return {"text": json.dumps({"error": "guardrail: this exact call was already executed in this run",
                                         "previous_result": json.loads(self._done[key])}, ensure_ascii=False),
                     "flags": [], "action": f"{name}: duplicate blocked"}

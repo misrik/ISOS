@@ -5,13 +5,9 @@ from pathlib import Path
 HERE = Path(__file__).parent / "realms"
 PUBLIC = "http://localhost:8180"
 INTERNAL = "http://localhost:8080"
-APP = "http://localhost:8080"           # API Gateway (BFF)
-# Fixed Keycloak user id of the demo patient: the clinician registers the patient record with this id
-# (accountId), so claim sub of the patient's token == patientId and the patient sees only own data.
+APP = "http://localhost:8080"
 IVANENKO_ID = "0b6f3c3e-5d2a-4f61-9a7e-3c1d2e4f5a60"
 
-# Scopes that only a clinician may receive, whatever client asks for them (role scope mappings:
-# Keycloak puts such a scope into the token only if the user has one of the listed roles).
 ROLE_ONLY_SCOPES = {"profile.write": ["clinician"], "reports.read": ["clinician"]}
 
 API_SCOPES = {

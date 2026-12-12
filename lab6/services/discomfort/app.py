@@ -46,7 +46,7 @@ class DiscomfortType(str, Enum):
 
 class DiscomfortIn(BaseModel):
     patientId: uuid.UUID
-    score: int = Field(ge=1, le=10)  # Value Object DiscomfortScore
+    score: int = Field(ge=1, le=10)
     location: BodyLocation = BodyLocation.distal
     type: DiscomfortType = DiscomfortType.pain
     note: str | None = None

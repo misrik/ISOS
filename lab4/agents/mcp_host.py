@@ -35,7 +35,7 @@ async def main(prompt: str):
             if not msg.tool_calls:
                 print(f"\nAnswer: {msg.content}")
                 return
-            calls = msg.tool_calls[:1]               # one call per step, as in ToolAgent
+            calls = msg.tool_calls[:1]
             if len(msg.tool_calls) > 1:
                 print(f"  [guardrail] {len(msg.tool_calls)} calls proposed at once - only the first is executed")
             messages.append({"role": "assistant", "content": msg.content or "",

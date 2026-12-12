@@ -29,11 +29,9 @@ app, svc = create_app("patient-profile-service", schema=SCHEMA)
 
 
 class PatientIn(BaseModel):
-    # Keycloak user id of the patient's account: it becomes the patient id, so the patient can later
-    # access only this record (claim sub == patientId). Omitted for patients without an account.
     accountId: uuid.UUID | None = None
     fullName: str
-    timezone: str = "Europe/Kyiv"          # IANA name; daily reports and wear days are counted in it
+    timezone: str = "Europe/Kyiv"
     clinician: str | None = None
 
     @field_validator("timezone")
@@ -80,7 +78,7 @@ async def register_patient(body: PatientIn):
 
 @app.get("/patients")
 async def search_patients(name: str = "", limit: int = 10):
-    own = own_patient_filter()                        # a patient finds only their own record
+    own = own_patient_filter()
     rows = await svc.db.fetch(
         """SELECT p.id, p.full_name, p.timezone, p.clinician, r.patient_id IS NOT NULL AS has_regimen
            FROM patients p LEFT JOIN regimens r ON r.patient_id = p.id

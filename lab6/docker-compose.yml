@@ -22,7 +22,7 @@ x-env: &env
   CONSUL_DEREGISTER_AFTER: 2m
 
 services:
-  consul:                       # service discovery + health checks
+  consul:
     image: hashicorp/consul:1.20
     command: agent -dev -client=0.0.0.0 -ui -log-level=warn
     ports: ["8500:8500"]
@@ -32,7 +32,7 @@ services:
       interval: 5s
       retries: 20
 
-  rabbitmq:                     # message broker
+  rabbitmq:
     image: rabbitmq:3.13-management-alpine
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
@@ -77,7 +77,6 @@ services:
       interval: 5s
       retries: 60
 
-  # ------------------------------------------------------------ edge / API gateway
   gateway:
     <<: *service
     build: { context: ., args: { SERVICE: gateway } }
@@ -90,8 +89,8 @@ services:
       KEYCLOAK_PUBLIC_URL: http://localhost:8180
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080
       DEV_SHOW_TOKEN: "true"
-      RATE_LIMIT_REQUESTS: "400"          # per client: raised for the load generator (10 req/s)
-      RATE_LIMIT_IP_REQUESTS: "1000"      # per IP: load generator, drill and browsers share one host IP
+      RATE_LIMIT_REQUESTS: "400"
+      RATE_LIMIT_IP_REQUESTS: "1000"
       RATE_LIMIT_WINDOW_S: "10"
     ports: ["8080:8000"]
     depends_on:
@@ -156,10 +155,10 @@ services:
     environment:
       <<: *env
       SERVICE_NAME: incident-tracker
-      AUTH_MODE: "off"                 # not part of the Keycloak realm: own service token (INCIDENT_API_TOKEN)
+      AUTH_MODE: "off"
       INCIDENT_API_TOKEN: ${INCIDENT_API_TOKEN}
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/incidents_db
-    ports: ["127.0.0.1:8099:8000"]    # ticket board for the local operator only
+    ports: ["127.0.0.1:8099:8000"]
 
   prometheus:
     image: prom/prometheus:v2.55.1
@@ -192,7 +191,6 @@ services:
 
   jaeger:
     image: jaegertracing/all-in-one:1.62.0
-    # in-memory storage is unbounded by default: hours of load at 10 req/s ended in an OOM kill
     environment: { COLLECTOR_OTLP_ENABLED: "true", MEMORY_MAX_TRACES: "20000" }
     ports: ["16686:16686"]
     networks: [backend]
@@ -214,7 +212,7 @@ services:
     image: ollama/ollama:0.12.3
     volumes: ["ollama:/root/.ollama"]
     environment: { OLLAMA_KEEP_ALIVE: "60m", OLLAMA_NUM_PARALLEL: "1" }
-    cpus: 2.0            # the CPU-bound LLM must not starve the services whose incidents it triages
+    cpus: 2.0
     networks: [backend]
 
   n8n:

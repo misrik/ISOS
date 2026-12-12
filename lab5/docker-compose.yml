@@ -19,7 +19,7 @@ x-env: &env
   OIDC_AUDIENCE: prosthesis-api
 
 services:
-  consul:                       # service discovery + health checks
+  consul:
     image: hashicorp/consul:1.20
     command: agent -dev -client=0.0.0.0 -ui -log-level=warn
     ports: ["8500:8500"]
@@ -29,7 +29,7 @@ services:
       interval: 5s
       retries: 20
 
-  rabbitmq:                     # message broker
+  rabbitmq:
     image: rabbitmq:3.13-management-alpine
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
@@ -74,7 +74,6 @@ services:
       interval: 5s
       retries: 60
 
-  # ------------------------------------------------------------ edge / API gateway
   gateway:
     <<: *service
     build: { context: ., args: { SERVICE: gateway } }

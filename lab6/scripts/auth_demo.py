@@ -53,7 +53,6 @@ _print = print
 
 
 def print(*a, **k):
-    """Output only for the selected parts (argv[5], e.g. 1-4); the steps themselves always run."""
     if CUR in SEL:
         _print(*a, **k)
 
@@ -79,7 +78,7 @@ none_alg = base64.urlsafe_b64encode(b'{"alg":"none","typ":"JWT"}').rstrip(b"=").
 show("GET /api/patients (alg=none)", *call("GET", "/api/patients?name=Ivan", none_alg))
 
 section(2)
-pid = claims(PAT)["sub"]                     # patient record id = Keycloak user id of the patient account
+pid = claims(PAT)["sub"]
 show("POST /api/patients (profile.write, accountId)", *call("POST", "/api/patients", CLIN,
      {"fullName": "Ivanenko Oleh", "accountId": pid}))
 st, _, b = call("POST", "/api/patients", CLIN, {"fullName": "Other Patient LR5"})
@@ -125,14 +124,14 @@ show("PUT  /api/patients/{id}/regimen (agent)", *call("PUT", f"/api/patients/{pi
 
 section(6)
 codes, last = {}, {}
-N = 420                                   # ЛР6: ліміт на клієнта 400 запитів / 10 с (під генератор навантаження)
+N = 420
 for _ in range(N):
     st, hdr, _ = call("GET", f"/api/patients/{pid}", PAT)
     codes[st] = codes.get(st, 0) + 1
     if st == 429:
         last = hdr
 print(f"  {N} requests in a row, statuses: {codes};  Retry-After: {last.get('retry-after', '-')} s")
-time.sleep(11)                            # let the 10 s window pass before the next checks
+time.sleep(11)
 
 section(7)
 for origin in ("https://cad.kpi.ua", "https://evil.example"):

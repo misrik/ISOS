@@ -108,7 +108,7 @@ async def on_reply(event: dict, conn) -> None:
     s = await conn.fetchrow("SELECT version FROM wear_sessions WHERE id=$1", saga["session_id"])
     row = await conn.fetchrow(
         """UPDATE wear_sessions SET status='Active', version=version+1
-           WHERE id=$1 AND status='Pending' AND version=$2 RETURNING *""",   # optimistic lock
+           WHERE id=$1 AND status='Pending' AND version=$2 RETURNING *""",
         saga["session_id"], s["version"])
     if row is None:
         raise RuntimeError("session version conflict (optimistic lock)")
@@ -160,7 +160,6 @@ async def startup(s: Service):
 app, svc = create_app("wear-tracking-service", schema=SCHEMA, on_startup=startup)
 
 
-# ------------------------------------------------------------------ API
 @app.post("/wear-sessions", status_code=202)
 async def start_session(body: StartSessionIn):
     ensure_patient_access(body.patientId)
@@ -241,7 +240,6 @@ async def stop_session(session_id: uuid.UUID):
 @app.get("/wear-days/{day}")
 async def wear_day(day: date, patientId: uuid.UUID):
     ensure_patient_access(patientId)
-    # the day is counted in the patient's own time zone (patient-profile), not in a fixed one
     resp = await svc.discovery.call("patient-profile-service", "GET", f"/patients/{patientId}")
     if resp.status_code == 404:
         raise HTTPException(404, "Patient not found")

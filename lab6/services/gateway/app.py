@@ -26,7 +26,6 @@ KC_INTERNAL = os.getenv("KEYCLOAK_INTERNAL_URL", "http://keycloak:8080")
 REALM = os.getenv("KEYCLOAK_REALM", "prosthesis")
 DEV_SHOW_TOKEN = os.getenv("DEV_SHOW_TOKEN", "false") == "true"
 limiter = RateLimiter(int(os.getenv("RATE_LIMIT_REQUESTS", "30")), float(os.getenv("RATE_LIMIT_WINDOW_S", "10")))
-# Checked BEFORE authentication: limits anonymous traffic and token guessing per client IP
 ip_limiter = RateLimiter(int(os.getenv("RATE_LIMIT_IP_REQUESTS", "100")), float(os.getenv("RATE_LIMIT_WINDOW_S", "10")))
 PENDING_TTL_S = 300
 PENDING_MAX = 10_000
@@ -40,7 +39,7 @@ CLIENT_SCOPES = {
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
-    allow_credentials=False,          # cross-origin clients use Authorization: Bearer, not cookies
+    allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-CSRF-Token", "X-Request-Id"],
     expose_headers=["X-Request-Id", "X-Served-By", "X-Gateway", "Retry-After"],
@@ -60,7 +59,7 @@ ROUTES = [
 SERVICES = sorted({r[1] for r in ROUTES})
 
 SESSIONS: dict[str, dict] = {}
-PENDING: dict[str, dict] = {}       # state -> {verifier, nonce, client, created}
+PENDING: dict[str, dict] = {}
 
 
 def _err(e: HTTPException) -> JSONResponse:
@@ -89,7 +88,6 @@ async def _token_request(data: dict) -> httpx.Response:
 
 
 async def _session_token(sid: str, session: dict) -> str | None:
-    """Access token of a BFF session; refreshed with the refresh token shortly before it expires."""
     if session["claims"].get("exp", 0) - time.time() > 30:
         return session["access_token"]
     if not session.get("refresh_token"):
@@ -115,7 +113,6 @@ async def _session_token(sid: str, session: dict) -> str | None:
     return session["access_token"]
 
 
-# ------------------------------------------------------------------ OAuth2 Authorization Code + PKCE
 @app.get("/auth/login")
 async def login(request: Request, client: str = "clinician-portal", idp: str | None = None):
     if client not in CLIENT_SCOPES:
@@ -152,7 +149,7 @@ async def callback(code: str = "", state: str = "", error: str = ""):
         raise HTTPException(400, f"token exchange failed: {r.text[:200]}")
     tokens = r.json()
     claims = authorize("GET", "/chain", f"Bearer {tokens['access_token']}")
-    try:                                       # ID token: signature (JWKS), issuer, audience = our client
+    try:
         idt = jwt.decode(tokens["id_token"], _jwks_client().get_signing_key_from_jwt(tokens["id_token"]).key,
                          algorithms=["RS256"], audience=p["client"], issuer=ISSUER, leeway=10)
     except jwt.PyJWTError as e:
@@ -185,7 +182,7 @@ async def logout(request: Request):
     s = SESSIONS.pop(request.cookies.get("sid", ""), None) or {}
     params = {"post_logout_redirect_uri": f"{APP_URL}/auth/me", "client_id": s.get("client", "clinician-portal")}
     if s.get("id_token"):
-        params["id_token_hint"] = s["id_token"]          # ends the Keycloak SSO session of exactly this user
+        params["id_token_hint"] = s["id_token"]
     resp = RedirectResponse(f"{KC_PUBLIC}/realms/{REALM}/protocol/openid-connect/logout?"
                             + urllib.parse.urlencode(params))
     resp.delete_cookie("sid")
@@ -208,7 +205,6 @@ def _profile_page(c: dict, client: str, idt: dict, token: str) -> str:
             f"<table border='1' cellpadding='6' style='border-collapse:collapse'>{tr}</table>{tok}</body></html>")
 
 
-# ------------------------------------------------------------------ API
 @app.get("/registry")
 async def registry(request: Request):
     try:
@@ -247,7 +243,6 @@ async def proxy(path: str, request: Request):
         return Response('{"detail":"route not found"}', 404, media_type="application/json")
     request_id = request.headers.get("x-request-id", str(uuid.uuid4())[:8])
 
-    # ---- rate limiting per IP, before authentication (also covers requests without a valid token)
     retry = ip_limiter.check(_client_ip(request))
     if retry is not None:
         return _rate_limited(retry)
@@ -271,7 +266,6 @@ async def proxy(path: str, request: Request):
         log.info("AUTHZ: %s %s -> %d %s", request.method, full, e.status_code, e.detail.get("error_description"))
         return _err(e)
 
-    # ---- rate limiting per authenticated subject
     who = (claims or {}).get("sub") or _client_ip(request)
     retry = limiter.check(who)
     if retry is not None:

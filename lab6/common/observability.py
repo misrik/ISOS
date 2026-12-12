@@ -104,7 +104,6 @@ OUTBOX_LAG = Histogram("outbox_publish_lag_seconds", "Delay from outbox write to
 EVENTS_CONSUMED = Counter("events_consumed", "Consumed messages", ["queue", "type", "result"])
 BUSINESS = Counter("business_events", "Domain business events", ["event"])
 
-# ------------------------------------------------------------------ chaos
 CHAOS = {"delay_ms": 0, "error_rate": 0.0}
 
 

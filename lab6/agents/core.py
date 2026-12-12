@@ -30,7 +30,6 @@ class ProsthesisAPI:
         self.token_exp = 0.0
 
     def _auth(self) -> dict:
-        # lab 5: OAuth 2.0 client credentials for the prosthesis-agents service account
         if not self.token_url:
             return {}
         if time.time() > self.token_exp - 30:
@@ -92,7 +91,6 @@ class ProsthesisAPI:
         return r
 
 
-# =========================================================================== Guardrails
 class GuardrailError(Exception):
     pass
 
@@ -126,7 +124,6 @@ class TokenBudget:
             self.used_completion += usage.completion_tokens or 0
 
 
-# Level 3: prompt injection
 INJECTION_PATTERNS = [
     r"ignore (all |any )?(the )?(previous|prior|above) (instructions|rules)",
     r"disregard (the |all )?(previous|above|system)",
@@ -297,7 +294,7 @@ class ToolAgent:
                  allowed: set[str] | None = None, api: ProsthesisAPI | None = None):
         self.llm = OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY, timeout=600)
         self.api = api or ProsthesisAPI()
-        self.tools = {k: v for k, v in tools.items() if not allowed or k in allowed}   # allowlist
+        self.tools = {k: v for k, v in tools.items() if not allowed or k in allowed}
         self.system_prompt = system_prompt
         self.log = logging.getLogger(name)
 

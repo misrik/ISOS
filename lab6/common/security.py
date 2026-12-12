@@ -8,7 +8,7 @@ import time
 import jwt
 from fastapi import HTTPException
 
-AUTH_MODE = os.getenv("AUTH_MODE", "jwt")                       # jwt | off (off only for local debugging)
+AUTH_MODE = os.getenv("AUTH_MODE", "jwt")
 ISSUER = os.getenv("OIDC_ISSUER", "http://localhost:8180/realms/prosthesis")
 JWKS_URL = os.getenv("OIDC_JWKS_URL", "http://keycloak:8080/realms/prosthesis/protocol/openid-connect/certs")
 AUDIENCE = os.getenv("OIDC_AUDIENCE", "prosthesis-api")
@@ -16,7 +16,7 @@ AUDIENCE = os.getenv("OIDC_AUDIENCE", "prosthesis-api")
 current_authorization: contextvars.ContextVar[str | None] = contextvars.ContextVar("authorization", default=None)
 current_claims: contextvars.ContextVar[dict | None] = contextvars.ContextVar("claims", default=None)
 
-PUBLIC_PATHS = re.compile(r"^/(health|metrics|chaos)$")   # chaos is reachable only inside the internal network
+PUBLIC_PATHS = re.compile(r"^/(health|metrics|chaos)$")
 
 SCOPE_RULES: list[tuple[str, re.Pattern, str | None]] = [(m, re.compile(p), s) for m, p, s in [
     ("GET", r"^/patients($|/)", "profile.read"),
@@ -30,11 +30,9 @@ SCOPE_RULES: list[tuple[str, re.Pattern, str | None]] = [(m, re.compile(p), s) f
     ("POST", r"^/reminders/[^/]+/ack$", "wear.write"),
     ("GET", r"^/reports($|/)", "reports.read"),
     ("GET", r"^/chain$", None),
-    ("GET", r"^/(outbox/stats|sagas|registry)$", "@clinician"),     # operational endpoints: role only
+    ("GET", r"^/(outbox/stats|sagas|registry)$", "@clinician"),
 ]]
 
-# A scope alone is not enough: Keycloak issues scopes per client, so the role of the user is checked too
-# (defence in depth on top of the role scope mappings in the realm).
 SCOPE_ROLES: dict[str, set[str]] = {
     "profile.write": {"clinician"},
     "reports.read": {"clinician"},
@@ -109,11 +107,6 @@ def roles_of(claims: dict | None) -> set[str]:
 
 
 def ensure_patient_access(patient_id) -> None:
-    """Object-level authorization (protection against BOLA/IDOR).
-
-    Clinicians (and service accounts with the clinician role) work with any patient, a patient works only
-    with their own record: the patient id equals the Keycloak user id (claim sub). Event consumers and
-    AUTH_MODE=off have no request token and are not restricted."""
     claims = current_claims.get()
     if claims is None or STAFF_ROLES & roles_of(claims):
         return
@@ -123,7 +116,6 @@ def ensure_patient_access(patient_id) -> None:
 
 
 def own_patient_filter() -> str | None:
-    """For list endpoints: None for staff, otherwise the id of the only patient the caller may see."""
     claims = current_claims.get()
     if claims is None or STAFF_ROLES & roles_of(claims):
         return None
@@ -137,7 +129,7 @@ class RateLimiter:
 
     def check(self, key: str) -> float | None:
         now = time.monotonic()
-        if len(self.hits) > 10_000:                     # do not let the table of keys grow without bound
+        if len(self.hits) > 10_000:
             self.hits = {k: v for k, v in self.hits.items() if v and now - v[-1] < self.window}
         q = [t for t in self.hits.get(key, []) if now - t < self.window]
         if len(q) >= self.limit:
