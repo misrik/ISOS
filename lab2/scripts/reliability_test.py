@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Checks of delivery and retry edge cases:
-  1) the same event delivered twice -> one reminder and one push;
-  2) wear.session.ended handled before wear.session.started -> no reminder for the finished session;
-  3) daily report and wear day in the patient's own time zone;
-  4) POST is not repeated on another instance after a timeout (no duplicate writes)."""
 import json
 import subprocess
 import time
@@ -29,7 +24,6 @@ def call(method, path, body=None, timeout=10):
 
 
 def publish(*events):
-    """Publish raw events to the exchange from inside the stand (as a producer would)."""
     code = ("import asyncio,json,sys,aio_pika,os\n"
             "async def main():\n"
             "    c=await aio_pika.connect_robust(os.environ.get('RABBIT_URL','amqp://guest:guest@rabbitmq:5672/'))\n"
@@ -104,7 +98,7 @@ def sh(*cmd):
 
 
 sh("docker", "compose", "up", "-d", "--wait", "--no-recreate", "--scale", "discomfort-service=2")
-time.sleep(6)                                    # the new instance passes its first Consul health check
+time.sleep(6)
 pid = patient("Retry Test")
 sh("docker", "pause", "prosthesis-discomfort-service-2")
 for score in (2, 3, 4, 5):

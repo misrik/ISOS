@@ -9,6 +9,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from gw_auth import auth_header
+
 GW = "http://localhost:8080"
 RABBIT_API = "http://localhost:15672/api"
 RABBIT_AUTH = "Basic " + base64.b64encode(b"guest:guest").decode()
@@ -16,6 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def call(method, path, body=None, base=GW, headers=None):
+    if base == GW:
+        headers = {**auth_header(), **(headers or {})}
     req = urllib.request.Request(base + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={"content-type": "application/json", **(headers or {})})

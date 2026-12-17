@@ -102,9 +102,6 @@ async def on_reply(event: dict, conn) -> None:
     if saga["state"] != "STARTED":
         await saga_log(conn, saga_id, "LATE_REPLY_IGNORED", reply="reminder.scheduled", sagaState=saga["state"])
         return
-    # Pessimistic lock: the saga row is locked (FOR UPDATE above), and the other writers of a Pending
-    # session (compensation by the watchdog or from the DLQ) take the same lock, so the status condition is
-    # enough here. version is increased for API clients, which use it as an optimistic lock (If-Match).
     row = await conn.fetchrow(
         """UPDATE wear_sessions SET status='Active', version=version+1
            WHERE id=$1 AND status='Pending' RETURNING *""", saga["session_id"])
@@ -157,7 +154,6 @@ async def startup(s: Service):
 app, svc = create_app("wear-tracking-service", schema=SCHEMA, on_startup=startup)
 
 
-# ------------------------------------------------------------------ API
 @app.post("/wear-sessions", status_code=202)
 async def start_session(body: StartSessionIn):
     resp = await svc.discovery.call("patient-profile-service", "GET", f"/patients/{body.patientId}/regimen")
@@ -218,8 +214,6 @@ async def get_session(session_id: uuid.UUID, response: Response):
 
 @app.post("/wear-sessions/{session_id}/stop")
 async def stop_session(session_id: uuid.UUID, response: Response, if_match: str | None = Header(default=None)):
-    # Optimistic lock between HTTP requests: a client that sends If-Match with the version it has seen
-    # stops the session only if nobody changed it since (otherwise 412 and the client reads it again).
     expected = int(if_match.strip().removeprefix("W/").strip('"')) if if_match else None
     async with svc.db.acquire() as conn, conn.transaction():
         row = await conn.fetchrow(
@@ -246,7 +240,6 @@ async def stop_session(session_id: uuid.UUID, response: Response, if_match: str 
 
 @app.get("/wear-days/{day}")
 async def wear_day(day: date, patientId: uuid.UUID):
-    # the day is counted in the patient's own time zone (patient-profile), not in a fixed one
     resp = await svc.discovery.call("patient-profile-service", "GET", f"/patients/{patientId}")
     if resp.status_code == 404:
         raise HTTPException(404, "Patient not found")

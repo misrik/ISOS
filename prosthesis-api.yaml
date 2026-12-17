@@ -1,0 +1,1029 @@
+openapi: 3.1.0
+info:
+  title: Prosthesis Wear API
+  version: 1.0.0
+  description: Публічний API через gateway (BFF). Внутрішні ендпойнти сервісів (/health, /metrics, /chaos, /outbox/stats)
+    не публікуються.
+servers:
+- url: http://localhost:8080/api
+tags:
+- name: Patient & Prosthesis Profile
+  description: сервіс patient-profile-service
+- name: Wear Tracking
+  description: сервіс wear-tracking-service
+- name: Discomfort Monitoring
+  description: сервіс discomfort-service
+- name: Break Reminders
+  description: сервіс reminder-service
+- name: Notifications
+  description: сервіс notification-service
+- name: Reporting & Analytics
+  description: сервіс reporting-service
+paths:
+  /patients:
+    post:
+      summary: Register Patient
+      operationId: register_patient_patients_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Patient & Prosthesis Profile
+      security:
+      - oidc:
+        - profile.write
+    get:
+      summary: Search Patients
+      operationId: search_patients_patients_get
+      parameters:
+      - name: name
+        in: query
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Name
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 10
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+        '401':
+          $ref: '#/components/responses/E401'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Patient & Prosthesis Profile
+      security:
+      - oidc:
+        - profile.read
+  /patients/{patient_id}:
+    get:
+      summary: Get Patient
+      operationId: get_patient_patients__patient_id__get
+      parameters:
+      - name: patient_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patient Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Patient & Prosthesis Profile
+      security:
+      - oidc:
+        - profile.read
+  /patients/{patient_id}/regimen:
+    put:
+      summary: Prescribe Regimen
+      operationId: prescribe_regimen_patients__patient_id__regimen_put
+      parameters:
+      - name: patient_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patient Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegimenIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Regimen'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Patient & Prosthesis Profile
+      security:
+      - oidc:
+        - profile.write
+    get:
+      summary: Get Regimen
+      operationId: get_regimen_patients__patient_id__regimen_get
+      parameters:
+      - name: patient_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patient Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Regimen'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Patient & Prosthesis Profile
+      security:
+      - oidc:
+        - profile.read
+  /wear-sessions:
+    post:
+      summary: Start Session
+      operationId: start_session_wear_sessions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartSessionIn'
+        required: true
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WearSession'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Wear Tracking
+      security:
+      - oidc:
+        - wear.write
+  /wear-sessions/active:
+    get:
+      summary: Active Session
+      operationId: active_session_wear_sessions_active_get
+      parameters:
+      - name: patientId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patientid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WearSession'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Wear Tracking
+      security:
+      - oidc:
+        - wear.read
+  /wear-sessions/{session_id}:
+    get:
+      summary: Get Session
+      operationId: get_session_wear_sessions__session_id__get
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Session Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WearSession'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Wear Tracking
+      security:
+      - oidc:
+        - wear.read
+  /wear-sessions/{session_id}/stop:
+    post:
+      summary: Stop Session
+      operationId: stop_session_wear_sessions__session_id__stop_post
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Session Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WearSession'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Wear Tracking
+      security:
+      - oidc:
+        - wear.write
+  /wear-days/{day}:
+    get:
+      summary: Wear Day
+      operationId: wear_day_wear_days__day__get
+      parameters:
+      - name: day
+        in: path
+        required: true
+        schema:
+          type: string
+          format: date
+          title: Day
+      - name: patientId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patientid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WearDay'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Wear Tracking
+      security:
+      - oidc:
+        - wear.read
+  /discomfort:
+    post:
+      summary: Report Discomfort
+      operationId: report_discomfort_discomfort_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DiscomfortIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscomfortEntry'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Discomfort Monitoring
+      security:
+      - oidc:
+        - discomfort.write
+    get:
+      summary: List Discomfort
+      operationId: list_discomfort_discomfort_get
+      parameters:
+      - name: patientId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patientid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DiscomfortEntry'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Discomfort Monitoring
+      security:
+      - oidc:
+        - discomfort.read
+  /reminders:
+    get:
+      summary: List Reminders
+      operationId: list_reminders_reminders_get
+      parameters:
+      - name: patientId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patientid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reminder'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Break Reminders
+      security:
+      - oidc:
+        - reminders.read
+  /reminders/{reminder_id}/ack:
+    post:
+      summary: Acknowledge
+      operationId: acknowledge_reminders__reminder_id__ack_post
+      parameters:
+      - name: reminder_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Reminder Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reminder'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Break Reminders
+      security:
+      - oidc:
+        - wear.write
+  /notifications:
+    get:
+      summary: List Notifications
+      operationId: list_notifications_notifications_get
+      parameters:
+      - name: patientId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patientid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Notifications
+      security:
+      - oidc:
+        - reminders.read
+  /reports/daily:
+    get:
+      summary: Daily Report
+      operationId: daily_report_reports_daily_get
+      parameters:
+      - name: patientId
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Patientid
+      - name: day
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Day
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyReport'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        '504':
+          $ref: '#/components/responses/E504'
+      tags:
+      - Reporting & Analytics
+      security:
+      - oidc:
+        - reports.read
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        detail:
+          description: текст або {error, error_description}
+    PatientIn:
+      properties:
+        accountId:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Accountid
+        fullName:
+          type: string
+          title: Fullname
+        timezone:
+          type: string
+          title: Timezone
+          default: Europe/Kyiv
+        clinician:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Clinician
+      type: object
+      required:
+      - fullName
+      title: PatientIn
+    RegimenIn:
+      properties:
+        maxContinuousWearMin:
+          type: integer
+          maximum: 1440.0
+          exclusiveMinimum: 0.0
+          title: Maxcontinuouswearmin
+        breakDurationMin:
+          type: integer
+          maximum: 240.0
+          exclusiveMinimum: 0.0
+          title: Breakdurationmin
+        dailyTargetMin:
+          type: integer
+          maximum: 1440.0
+          exclusiveMinimum: 0.0
+          title: Dailytargetmin
+      type: object
+      required:
+      - maxContinuousWearMin
+      - breakDurationMin
+      - dailyTargetMin
+      title: RegimenIn
+    StartSessionIn:
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          title: Patientid
+        prosthesisId:
+          type: string
+          title: Prosthesisid
+          default: default
+        source:
+          type: string
+          title: Source
+          default: MobileApp
+      type: object
+      required:
+      - patientId
+      title: StartSessionIn
+    BodyLocation:
+      type: string
+      enum:
+      - distal
+      - lateral
+      - medial
+      - anterior
+      - posterior
+      title: BodyLocation
+    DiscomfortIn:
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          title: Patientid
+        score:
+          type: integer
+          maximum: 10.0
+          minimum: 1.0
+          title: Score
+        location:
+          $ref: '#/components/schemas/BodyLocation'
+          default: distal
+        type:
+          $ref: '#/components/schemas/DiscomfortType'
+          default: pain
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+      type: object
+      required:
+      - patientId
+      - score
+      title: DiscomfortIn
+    DiscomfortType:
+      type: string
+      enum:
+      - chafing
+      - pain
+      - pressure
+      - swelling
+      - itching
+      - phantom
+      title: DiscomfortType
+    Patient:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        fullName:
+          type: string
+        timezone:
+          type: string
+          example: Europe/Kyiv
+        clinician:
+          type:
+          - string
+          - 'null'
+        regimen:
+          anyOf:
+          - $ref: '#/components/schemas/RegimenIn'
+          - type: 'null'
+    Regimen:
+      type: object
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        maxContinuousWearMin:
+          type: integer
+        breakDurationMin:
+          type: integer
+        dailyTargetMin:
+          type: integer
+    WearSession:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        patientId:
+          type: string
+          format: uuid
+        prosthesisId:
+          type: string
+        source:
+          type: string
+        version:
+          type: integer
+        status:
+          enum:
+          - Pending
+          - Active
+          - Completed
+          - Cancelled
+        startedAt:
+          type: string
+          format: date-time
+        endedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        durationMin:
+          type: number
+          description: лише у відповіді на stop
+        regimen:
+          $ref: '#/components/schemas/RegimenIn'
+        cancelReason:
+          type:
+          - string
+          - 'null'
+        saga:
+          type: object
+          description: стан саги та її журнал (лише GET /wear-sessions/{id})
+    WearDay:
+      type: object
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        day:
+          type: string
+          format: date
+        timezone:
+          type: string
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/WearSession'
+        totalWearMin:
+          type: number
+    DiscomfortEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        patientId:
+          type: string
+          format: uuid
+        wearSessionId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        score:
+          type: integer
+          minimum: 1
+          maximum: 10
+        severity:
+          enum:
+          - mild
+          - moderate
+          - severe
+        location:
+          type: string
+        type:
+          type: string
+        note:
+          type:
+          - string
+          - 'null'
+        recordedAt:
+          type: string
+          format: date-time
+        alert:
+          type: boolean
+          description: score >= HIGH_THRESHOLD (7)
+    Reminder:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        patient_id:
+          type: string
+          format: uuid
+        session_id:
+          type: string
+          format: uuid
+        kind:
+          enum:
+          - Break
+          - DiscomfortBreak
+        due_at:
+          type: string
+          format: date-time
+        payload:
+          type:
+          - object
+          - 'null'
+        status:
+          enum:
+          - Pending
+          - Sent
+          - Acknowledged
+          - Cancelled
+    Notification:
+      type: object
+      properties:
+        channel:
+          enum:
+          - push
+          - email
+        recipient:
+          type: string
+          example: patient:{id} | clinician-of:{id}
+        text:
+          type: string
+        delivered_by:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    DailyReport:
+      type: object
+      properties:
+        patientId:
+          type: string
+          format: uuid
+        day:
+          type: string
+          format: date
+        timezone:
+          type: string
+        sessionsStarted:
+          type: integer
+        sessionsCancelled:
+          type: integer
+        sessionsCompleted:
+          type: integer
+        totalWearMin:
+          type: number
+        dailyTargetMin:
+          type:
+          - integer
+          - 'null'
+        targetReachedPct:
+          type:
+          - number
+          - 'null'
+        breakRemindersSent:
+          type: integer
+        remindersAcknowledged:
+          type: integer
+        discomfort:
+          type: object
+          properties:
+            count:
+              type: integer
+            avg:
+              type:
+              - number
+              - 'null'
+            max:
+              type:
+              - integer
+              - 'null'
+        highDiscomfortAlerts:
+          type: integer
+        timeline:
+          type: array
+          items:
+            type: object
+  responses:
+    E401:
+      description: Немає або недійсний access token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E403:
+      description: Немає scope / ролі або чужий пацієнт (BOLA)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E404:
+      description: Ресурс не знайдено
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E409:
+      description: Конфлікт стану
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E422:
+      description: Помилка валідації
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E429:
+      description: Перевищено rate limit (Retry-After)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E503:
+      description: Немає здорових інстансів у Consul
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    E504:
+      description: Upstream не відповів; POST не повторюється
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  securitySchemes:
+    oidc:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: http://localhost:8180/realms/prosthesis/protocol/openid-connect/auth
+          tokenUrl: http://localhost:8180/realms/prosthesis/protocol/openid-connect/token
+          scopes:
+            discomfort.read: discomfort.read
+            discomfort.write: discomfort.write
+            profile.read: profile.read
+            profile.write: profile.write
+            reminders.read: reminders.read
+            reports.read: reports.read
+            wear.read: wear.read
+            wear.write: wear.write

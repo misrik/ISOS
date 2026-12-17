@@ -146,7 +146,6 @@ elif mode == "inbox":
     print(f"notification-service: {len(n)} notifications; reminder-service: {len(rem)} unscheduled breaks")
 
 elif mode == "lock":
-    # optimistic lock between two clients (e.g. the clinician's web app and the patient's phone)
     pid = patient("Patient LOCK", 120, 15)
     s = start_and_wait(pid)
     st, s, h = call("GET", f"/api/wear-sessions/{s['id']}", want_headers=True)

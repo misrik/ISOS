@@ -1,0 +1,32 @@
+{
+  "typeCheckingMode": "off",
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "exclude": [
+    "**/__pycache__",
+    ".venv",
+    "_build",
+    "**/node_modules"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "lab4",
+      "extraPaths": [
+        "lab4"
+      ]
+    },
+    {
+      "root": "lab5",
+      "extraPaths": [
+        "lab5"
+      ]
+    },
+    {
+      "root": "lab6",
+      "extraPaths": [
+        "lab6"
+      ]
+    }
+  ]
+}

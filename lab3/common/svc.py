@@ -90,10 +90,8 @@ def to_json(value: Any) -> Any:
     return value
 
 
-# --------------------------------------------------------------------------- discovery
-# A request may be repeated on another instance only if repeating it cannot apply it twice.
 IDEMPOTENT = {"GET", "HEAD", "OPTIONS", "PUT", "DELETE"}
-NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)   # the request never reached the instance
+NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 
 
 class Discovery:
@@ -180,8 +178,6 @@ class Discovery:
             except httpx.TransportError as exc:
                 self._cache.pop(name, None)
                 if not isinstance(exc, NOT_SENT) and method.upper() not in IDEMPOTENT:
-                    # e.g. ReadTimeout on POST: the instance may be slow, not dead, and may already have
-                    # written the data - a retry on another instance could create a duplicate
                     log.warning("HTTP %s %s: no response from %s (%s) -> not retried, the request may have "
                                 "been applied", method, name, sid, type(exc).__name__)
                     raise HTTPException(504, f"{name}: no response from {sid}; {method} is not retried "
@@ -197,7 +193,6 @@ class Discovery:
         raise HTTPException(503, f"{name} unavailable: {last_error}")
 
 
-# --------------------------------------------------------------------------- messaging
 Handler = Callable[[dict, "asyncpg.Connection | None"], Awaitable[None]]
 
 
@@ -226,8 +221,6 @@ async def outbox_relay(db: "asyncpg.Pool", bus: "Bus") -> None:
     while True:
         sent = 0
         try:
-            # 1) take a batch in a short transaction: the attempt is counted and a lease is set, so another
-            #    relay instance skips these records. The counter survives a failed publish (no rollback).
             rows = await db.fetch(
                 """UPDATE outbox SET attempts = attempts + 1, locked_until = now() + interval '30 seconds'
                    WHERE id IN (SELECT id FROM outbox
@@ -239,8 +232,6 @@ async def outbox_relay(db: "asyncpg.Pool", bus: "Bus") -> None:
             try:
                 for r in rows:
                     await asyncio.wait_for(bus.publish_event(json.loads(r["payload"])), 5)
-                    # 2) every confirmed record is marked at once: a failure later in the batch does not
-                    #    send it again
                     await db.execute("UPDATE outbox SET published_at=now(), locked_until=NULL "
                                      "WHERE id=$1", r["id"])
                     left.remove(r["id"])
@@ -249,7 +240,6 @@ async def outbox_relay(db: "asyncpg.Pool", bus: "Bus") -> None:
                              r["routing_key"], str(r["id"])[:8], lag, r["attempts"])
                     sent += 1
             except Exception as exc:
-                # 3) give the rest back at once (no need to wait for the lease) and keep the reason
                 await db.execute("UPDATE outbox SET locked_until=NULL, last_error=$2 WHERE id = ANY($1::uuid[])",
                                  left, type(exc).__name__)
                 raise
@@ -383,7 +373,6 @@ class Bus:
         log.info("RabbitMQ: consuming queue %s, bindings=%s", queue_name, bindings)
 
 
-# --------------------------------------------------------------------------- app factory
 class Service:
     def __init__(self) -> None:
         self.discovery = Discovery()

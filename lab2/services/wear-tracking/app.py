@@ -98,7 +98,6 @@ async def active_session(patientId: uuid.UUID):
 
 @app.get("/wear-days/{day}")
 async def wear_day(day: date, patientId: uuid.UUID):
-    # the day is counted in the patient's own time zone (patient-profile), not in a fixed one
     resp = await svc.discovery.call("patient-profile-service", "GET", f"/patients/{patientId}")
     if resp.status_code == 404:
         raise HTTPException(404, "Patient not found")

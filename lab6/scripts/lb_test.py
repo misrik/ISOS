@@ -4,10 +4,12 @@ import json
 import sys
 import urllib.request
 
+from gw_auth import auth_header
+
 GW = "http://localhost:8080"
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 12
 
-with urllib.request.urlopen(GW + "/registry") as r:
+with urllib.request.urlopen(urllib.request.Request(GW + "/registry", headers=auth_header())) as r:
     registry = json.load(r)
 print("Consul registry (healthy instances):")
 for name, inst in registry.items():
@@ -16,7 +18,7 @@ for name, inst in registry.items():
 counts: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
 print(f"\n{N} requests GET /api/chain:")
 for i in range(1, N + 1):
-    with urllib.request.urlopen(f"{GW}/api/chain?msg=req{i}") as r:
+    with urllib.request.urlopen(urllib.request.Request(f"{GW}/api/chain?msg=req{i}", headers=auth_header())) as r:
         body = json.load(r)
     path = []
     for hop in body["hops"]:

@@ -29,7 +29,7 @@ app, svc = create_app("patient-profile-service", schema=SCHEMA)
 
 class PatientIn(BaseModel):
     fullName: str
-    timezone: str = "Europe/Kyiv"          # IANA name; daily reports and wear days are counted in it
+    timezone: str = "Europe/Kyiv"
     clinician: str | None = None
 
     @field_validator("timezone")

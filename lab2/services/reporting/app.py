@@ -52,7 +52,6 @@ async def patient_timezone(patient_id: uuid.UUID) -> ZoneInfo:
 
 @app.get("/reports/daily")
 async def daily_report(patientId: uuid.UUID, day: date | None = None):
-    # the report covers one calendar day in the patient's own time zone (default: today there)
     tz = await patient_timezone(patientId)
     day = day or datetime.now(tz).date()
     start = datetime.combine(day, time.min, tz)
@@ -65,7 +64,6 @@ async def daily_report(patientId: uuid.UUID, day: date | None = None):
     events = [(r["type"], json.loads(r["data"])) for r in rows]
     scores = [d["score"] for t, d in events if t == "discomfort.reported"]
     wear = sum(d.get("durationMin", 0) for t, d in events if t == "wear.session.ended")
-    # the regimen in force on that day may have been prescribed earlier
     reg = await svc.db.fetchrow(
         "SELECT data FROM events WHERE patient_id=$1 AND type='profile.regimen.prescribed' AND occurred_at < $2 "
         "ORDER BY occurred_at DESC LIMIT 1", patientId, end)

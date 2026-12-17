@@ -34,13 +34,10 @@ NS = uuid.UUID("6f1c2a4e-9b3d-4c8e-a1f0-2d5e7b9c0a13")
 
 
 def derived_id(event: dict, what: str) -> uuid.UUID:
-    """The same input event always gives the same reminder / output event id, so a redelivered event
-    cannot create a second reminder or a second push (notification-service drops a known eventId)."""
     return uuid.uuid5(NS, f"{event['eventId']}:{what}")
 
 
 async def lock_session(conn, session_id: uuid.UUID) -> None:
-    # started/ended of one session are handled one after another even on different instances
     await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1::text, 0))", str(session_id))
 
 
@@ -88,8 +85,6 @@ async def handle(event: dict) -> None:
         )
         if res.endswith(" 0"):
             log.info("Duplicate event %s: reminder exists, event re-published with the same id", event["eventId"][:8])
-        # published again on redelivery too (the first publish may have failed) - with the same eventId,
-        # so notification-service sends the push only once
         await svc.bus.publish("reminder.break.recommended", {
             "reminderId": str(rid), "patientId": data["patientId"], "score": data["score"],
             "reason": f"High discomfort {data['score']}/10",

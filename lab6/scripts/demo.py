@@ -8,6 +8,8 @@ import urllib.request
 
 from datetime import datetime
 
+from gw_auth import auth_header
+
 GW = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080"
 
 
@@ -18,7 +20,7 @@ def t(iso: str) -> str:
 def call(method: str, path: str, body: dict | None = None, quiet: bool = False):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(GW + path, data=data, method=method,
-                                 headers={"content-type": "application/json"})
+                                 headers={"content-type": "application/json", **auth_header()})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             status, headers, payload = r.status, r.headers, r.read()
